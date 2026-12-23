@@ -130,47 +130,6 @@
       object-fit: cover;
       display: block;
     }
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .case-card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .case-img-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #FAF9F5;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .case-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .case-body {
-      padding: 12px 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-    .case-title {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-    .case-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
     .footer-contact-card {
       margin-top: 20px;
       padding: 20px;
@@ -296,11 +255,6 @@
     .mobile-sticky-bar {
       display: none;
     }
-    @media (max-width: 980px) {
-      .cases-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
     @media (max-width: 860px) {
       .booking-layout {
         grid-template-columns: 1fr;
@@ -362,7 +316,6 @@
       </div>
       <div class="nav-actions">
         <button type="button" class="btn btn-accent" id="btnUrgentCall">急單即到 2833-3444</button>
-        <a class="btn btn-ghost" href="#casesSection">真實案例</a>
       </div>
     </div>
   </header>
@@ -557,7 +510,6 @@
     let lookupError = "";
     let lookupId = "";
     let lookupTail = "";
-    let publicCases = [];
     let bocSettings = {
       bocAccountName: "群益貨車（陳先生）",
       bocPhone: "62270378",
@@ -763,40 +715,6 @@
             }
           </div>
         </div>
-      `;
-
-      const casesSectionHtml = `
-        <section id="casesSection" style="margin-top:26px;">
-          <div class="section-head" style="margin-bottom:14px;">
-            <div class="title-with-info">
-              <h2 class="section-title" style="font-size:19px;">50 年真實出車案例</h2>
-              <span class="badge">澳門街坊口碑</span>
-            </div>
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">開篷平斗・升降尾板實務</span>
-          </div>
-          <div class="cases-grid">
-            ${(publicCases.length > 0 ? publicCases : [])
-              .slice(0, 8)
-              .map(
-                (c) => `
-                <article class="card case-card">
-                  <div class="case-img-wrap">
-                    <img src="${c.image}" alt="${c.title}" loading="lazy" />
-                  </div>
-                  <div class="case-body">
-                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                      <span class="badge badge-accent">${c.tag}</span>
-                    </div>
-                    <div class="case-title">${c.title}</div>
-                    <div style="font-size:12px;font-weight:700;color:var(--muted);">${c.dateLabel || ""}</div>
-                    <div class="case-desc">${c.summary || ""}</div>
-                  </div>
-                </article>
-              `
-              )
-              .join("")}
-          </div>
-        </section>
       `;
 
       const footerContactHtml = `
@@ -1140,7 +1058,6 @@
             ${myOrdersHtml}
           </div>
         </div>
-        ${casesSectionHtml}
         ${footerContactHtml}
       `;
 
@@ -1444,7 +1361,6 @@
           if (dock) dock.remove();
         }
         if (data.settings) bocSettings = data.settings;
-        if (Array.isArray(data.cases)) publicCases = data.cases;
         // 背景刷新本機曾提交的預約單進度
         const refs = readMyBookingRefs();
         const refreshed = [];

@@ -198,7 +198,7 @@
         </div>
       </div>
       <div class="nav-actions" id="navAuthedActions" style="display:none;">
-        <button type="button" class="btn btn-accent" id="btnBocSettings">官網與收款設定</button>
+        <button type="button" class="btn btn-accent" id="btnBocSettings">收款與微信設定</button>
         <a class="btn btn-ghost" href="/poster">海報 QR</a>
         <a class="btn btn-ghost" href="/api/admin/export">匯出備份</a>
         <a class="btn btn-ghost" href="/">客人預約頁</a>
@@ -240,20 +240,14 @@
     </div>
   </div>
 
-  <!-- Website, BOC QR, WeChat & Showcase Cases Settings Modal -->
+  <!-- BOC QR & WeChat Settings Modal -->
   <div class="modal-backdrop" id="bocSettingsModal">
-    <div class="modal-box" style="max-width:600px;">
+    <div class="modal-box" style="max-width:540px;">
       <div class="modal-head">
-        <span class="section-title">官網與收款設定</span>
+        <span class="section-title">中銀收款碼與微信設定</span>
         <button type="button" class="btn-sm" id="closeBocSettingsModal">關閉</button>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:10px;">
-        <button type="button" class="btn-sm btn-primary" id="settingsTabPay">中銀收款碼與微信</button>
-        <button type="button" class="btn-sm btn-ghost" id="settingsTabCases">50 年出車案例相冊</button>
-      </div>
-
-      <!-- Tab 1: BOC & WeChat -->
-      <div id="settingsPanePay" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div style="text-align:center;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);">
             <div style="font-size:12px;font-weight:800;margin-bottom:6px;">中銀澳門收款碼</div>
@@ -283,43 +277,6 @@
         <div id="settingsFeedback" class="alert alert-success" style="display:none;">✓ 已儲存收款碼與微信設定，客人預約頁即時生效！</div>
         <button type="button" class="btn btn-primary" id="saveBocSettingsBtn" style="width:100%;">儲存收款與微信設定</button>
       </div>
-
-      <!-- Tab 2: Showcase Cases -->
-      <div id="settingsPaneCases" style="display:none;flex-direction:column;gap:12px;">
-        <div id="adminCasesList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
-        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-          <strong style="font-size:13.5px;">新增真實出車案例</strong>
-          <div class="field-grid">
-            <div class="field">
-              <label for="newCaseTitle">案例標題</label>
-              <input id="newCaseTitle" type="text" placeholder="例如：高士德裝修長料直送" />
-            </div>
-            <div class="field">
-              <label for="newCaseTag">服務分類</label>
-              <select id="newCaseTag">
-                <option value="裝修材料">裝修材料</option>
-                <option value="電單車運送">電單車運送</option>
-                <option value="搬家／物件">搬家／物件</option>
-                <option value="活動／包鐘">活動／包鐘</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="newCaseMeta">車型與路線備註</label>
-              <input id="newCaseMeta" type="text" placeholder="例如：開篷平斗貨車・澳門區" />
-            </div>
-            <div class="field full">
-              <label for="newCaseSummary">簡短說明</label>
-              <input id="newCaseSummary" type="text" placeholder="例如：夾板 12 塊準時上門，全程固定妥當。" />
-            </div>
-            <div class="field full">
-              <label for="newCaseFile">上傳實拍相片（建議橫向）</label>
-              <input id="newCaseFile" type="file" accept="image/*" style="min-height:auto;padding:4px 0;" />
-            </div>
-          </div>
-          <div id="caseFeedback" class="alert alert-success" style="display:none;"></div>
-          <button type="button" class="btn btn-success" id="addCaseBtn" style="width:100%;">發布到首頁案例相冊</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -337,12 +294,9 @@
   <script type="module">
     import {
       DEFAULT_BOC_QR_SVG,
-      DEFAULT_WECHAT_QR_SVG,
-      apiAddCase,
       apiAdminLogin,
       apiAdminLogout,
       apiBootstrap,
-      apiDeleteCase,
       apiPatchBooking,
       apiPatchSettings,
       buildWeChatCardText,
@@ -365,12 +319,10 @@
     let isAuthed = false;
     let drivers = [];
     let bookings = [];
-    let cases = [];
     let summary = {};
     let bocSettings = { bocAccountName: "群益貨車（陳先生）", bocPhone: "62270378", bocQrImage: null, wechatId: "62270378", wechatQrImage: null };
     let draftQrImage = null;
     let draftWechatQr = null;
-    let draftCaseImage = "";
     let selectedId = null;
     let queueFilter = "all";
     let scheduleDate = "2026-12-14";
@@ -437,50 +389,6 @@
     proofLightbox.onclick = (e) => { if (e.target === proofLightbox) proofLightbox.classList.remove("open"); };
     document.getElementById("printReceiptBtn").onclick = () => window.print();
 
-    const settingsTabPay = document.getElementById("settingsTabPay");
-    const settingsTabCases = document.getElementById("settingsTabCases");
-    const settingsPanePay = document.getElementById("settingsPanePay");
-    const settingsPaneCases = document.getElementById("settingsPaneCases");
-
-    function switchSettingsTab(tab) {
-      const isPay = tab === "pay";
-      settingsPanePay.style.display = isPay ? "flex" : "none";
-      settingsPaneCases.style.display = isPay ? "none" : "flex";
-      settingsTabPay.className = isPay ? "btn-sm btn-primary" : "btn-sm btn-ghost";
-      settingsTabCases.className = isPay ? "btn-sm btn-ghost" : "btn-sm btn-primary";
-    }
-    settingsTabPay.onclick = () => switchSettingsTab("pay");
-    settingsTabCases.onclick = () => switchSettingsTab("cases");
-
-    function renderAdminCasesList() {
-      const el = document.getElementById("adminCasesList");
-      if (!el) return;
-      el.innerHTML = cases.length
-        ? cases
-            .map(
-              (c) => `
-              <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);">
-                <img src="${c.image}" alt="" style="width:54px;height:40px;object-fit:cover;border-radius:6px;background:#FAF9F5;flex-shrink:0;" />
-                <div style="flex:1;min-width:0;">
-                  <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div>
-                  <div style="font-size:11.5px;color:var(--muted);">${c.tag}・${c.dateLabel || ""}</div>
-                </div>
-                <button type="button" class="btn-sm" data-del-case="${c.id}" style="min-height:30px;padding:0 9px;font-size:12px;color:var(--danger);">刪除</button>
-              </div>
-            `
-            )
-            .join("")
-        : `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:12px;">暫無案例，請於下方新增</div>`;
-      el.querySelectorAll("[data-del-case]").forEach((btn) => {
-        btn.onclick = async () => {
-          const id = btn.getAttribute("data-del-case");
-          const res = await apiDeleteCase(id);
-          cases = res.cases || [];
-          renderAdminCasesList();
-        };
-      });
-    }
-
     document.getElementById("btnBocSettings").onclick = () => {
       draftQrImage = bocSettings.bocQrImage;
       draftWechatQr = bocSettings.wechatQrImage;
@@ -490,9 +398,6 @@
       document.getElementById("sBocPhone").value = bocSettings.bocPhone || "62270378";
       document.getElementById("sWechatId").value = bocSettings.wechatId || "62270378";
       document.getElementById("settingsFeedback").style.display = "none";
-      document.getElementById("caseFeedback").style.display = "none";
-      switchSettingsTab("pay");
-      renderAdminCasesList();
       bocSettingsModal.classList.add("open");
     };
 
@@ -522,40 +427,6 @@
       });
       bocSettings = res.settings;
       document.getElementById("settingsFeedback").style.display = "flex";
-    };
-
-    document.getElementById("newCaseFile").onchange = async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      draftCaseImage = await compressImageFile(file);
-    };
-
-    document.getElementById("addCaseBtn").onclick = async () => {
-      const title = document.getElementById("newCaseTitle").value.trim();
-      const fb = document.getElementById("caseFeedback");
-      if (!title) {
-        fb.className = "alert alert-danger";
-        fb.textContent = "請先填寫案例標題";
-        fb.style.display = "flex";
-        return;
-      }
-      const res = await apiAddCase({
-        title,
-        tag: document.getElementById("newCaseTag").value,
-        dateLabel: document.getElementById("newCaseMeta").value.trim(),
-        summary: document.getElementById("newCaseSummary").value.trim(),
-        image: draftCaseImage || "/assets/img/service-renovation.jpg"
-      });
-      cases = res.cases || [];
-      draftCaseImage = "";
-      document.getElementById("newCaseTitle").value = "";
-      document.getElementById("newCaseMeta").value = "";
-      document.getElementById("newCaseSummary").value = "";
-      document.getElementById("newCaseFile").value = "";
-      fb.className = "alert alert-success";
-      fb.textContent = "✓ 已發布新案例，客人預約頁即時更新！";
-      fb.style.display = "flex";
-      renderAdminCasesList();
     };
 
     function renderStateShell(mode) {
@@ -1271,7 +1142,6 @@
         if (data.settings) bocSettings = data.settings;
         drivers = data.drivers || [];
         bookings = data.bookings || [];
-        cases = data.cases || [];
         summary = data.summary || {};
         render();
       } catch (err) {
