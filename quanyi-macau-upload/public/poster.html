@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>群益貨車｜海報與車身 QR Code 列印工作室</title>
+  <link rel="icon" type="image/jpeg" href="/assets/img/logo-quanyi.jpg" />
+  <link rel="stylesheet" href="/assets/shared.css" />
+  <style>
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    .toolbar-card {
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .tpl-tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .poster-stage {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    /* Template 1: A4 Portrait Storefront Price Poster */
+    .poster-a4 {
+      width: 100%;
+      max-width: 794px;
+      background: #FAF9F5;
+      color: #162436;
+      border: 2px solid #16324F;
+      border-radius: 16px;
+      padding: 34px 36px 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .poster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 3px solid #16324F;
+      padding-bottom: 16px;
+    }
+    .poster-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poster-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #B54A24;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .poster-title {
+      font-size: 52px;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #16324F;
+    }
+    .poster-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #3E4C5E;
+    }
+    .poster-trucks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .truck-card-print {
+      background: #FFFFFF;
+      border: 1.5px solid #DFDCD2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .truck-card-print img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #FAF9F5;
+    }
+    .truck-card-print strong {
+      font-size: 15px;
+      color: #16324F;
+    }
+    .print-price-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #16324F;
+    }
+    .print-price-table th {
+      background: #16324F;
+      color: #FFFFFF;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: left;
+    }
+    .print-price-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #DFDCD2;
+      font-size: 16px;
+      font-weight: 700;
+      color: #162436;
+    }
+    .print-price-table tr:nth-child(even) td {
+      background: #F4F2EC;
+    }
+    .print-price-table tr:last-child td {
+      border-bottom: none;
+    }
+    .poster-foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 190px;
+      gap: 18px;
+      align-items: center;
+      background: #16324F;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .hotline-big {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+    }
+    .hotline-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin-top: 6px;
+    }
+    .poster-qr-card {
+      background: #FFFFFF;
+      color: #162436;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .poster-qr-card svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+    }
+    .poster-qr-url {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5C6673;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    /* Template 2: Landscape Vehicle Decal Sticker */
+    .poster-decal {
+      width: 100%;
+      max-width: 1020px;
+      background: #16324F;
+      color: #FFFFFF;
+      border: 4px solid #B54A24;
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) 260px;
+      gap: 28px;
+      align-items: center;
+    }
+    .decal-badge {
+      display: inline-flex;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #B54A24;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .decal-title {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+    .decal-phones {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #FDE68A;
+      margin-bottom: 10px;
+    }
+    .decal-services {
+      font-size: 20px;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+    .decal-note {
+      font-size: 16px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .decal-qr-panel {
+      background: #FFFFFF;
+      color: #162436;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .decal-qr-panel svg {
+      width: 212px;
+      height: 212px;
+      display: block;
+    }
+    .decal-qr-panel strong {
+      font-size: 18px;
+      color: #16324F;
+    }
+
+    @media (max-width: 780px) {
+      .toolbar-row {
+        grid-template-columns: 1fr;
+      }
+      .poster-a4 {
+        padding: 20px 16px;
+      }
+      .poster-head {
+        flex-direction: column;
+      }
+      .poster-title {
+        font-size: 38px;
+      }
+      .poster-foot {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .poster-qr-card {
+        margin: 0 auto;
+        width: 190px;
+      }
+      .hotline-big {
+        font-size: 26px;
+      }
+      .poster-decal {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        text-align: center;
+      }
+      .decal-title {
+        font-size: 46px;
+      }
+      .decal-phones {
+        font-size: 30px;
+      }
+      .decal-qr-panel {
+        margin: 0 auto;
+        max-width: 250px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .topbar, .no-print, .state-dock {
+        display: none !important;
+      }
+      .container {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .poster-stage {
+        padding: 0 !important;
+      }
+      .poster-a4, .poster-decal {
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border-radius: 0 !important;
+      }
+      .poster-a4 {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: 2px solid #16324F !important;
+      }
+      .poster-decal {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <img class="brand-logo" src="/assets/img/logo-quanyi.jpg" alt="群益貨車標誌" />
+        <span class="brand-title">群益貨車・海報與車身 QR 碼</span>
+        <span class="brand-year">免外部依賴向量印製</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/">返回預約頁</a>
+        <a class="btn btn-ghost" href="/dispatch">台長後台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card toolbar-card no-print">
+      <div class="toolbar-row">
+        <div class="field">
+          <label for="qrUrlInput">QR 碼指向網址（買好正式域名後貼上，即刻更新）</label>
+          <input id="qrUrlInput" type="text" value="https://quanyitruck.com" placeholder="https://quanyitruck.com" />
+        </div>
+        <button type="button" class="btn btn-ghost" id="useCurrentUrlBtn">套用目前網址</button>
+        <button type="button" class="btn btn-primary" id="printPosterBtn">列印／儲存 PDF</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="tpl-tabs">
+          <button type="button" class="btn btn-sm btn-primary" id="tplA4Btn">A4 舖頭價目海報（直版）</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="tplDecalBtn">車身大字貼紙版（橫版）</button>
+        </div>
+        <span id="qrStatusText" style="font-size:12.5px;color:var(--muted);font-weight:700;"></span>
+      </div>
+    </section>
+
+    <section class="poster-stage" id="posterStage"></section>
+  </main>
+
+  <script type="module">
+    import { PRICE_TABLE } from "/assets/shared.js";
+    import { renderQrSvg, encodeQrMatrix } from "/assets/qrcode.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const input = document.getElementById("qrUrlInput");
+    const statusText = document.getElementById("qrStatusText");
+    const stage = document.getElementById("posterStage");
+    const tplA4Btn = document.getElementById("tplA4Btn");
+    const tplDecalBtn = document.getElementById("tplDecalBtn");
+
+    let activeTemplate = "a4";
+    let currentUrl = params.get("url") || "https://quanyitruck.com";
+    input.value = currentUrl;
+
+    function safeUrlDisplay(u) {
+      return u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    }
+
+    function updatePageRule() {
+      let styleEl = document.getElementById("dynamicPrintPage");
+      if (!styleEl) {
+        styleEl = document.createElement("style");
+        styleEl.id = "dynamicPrintPage";
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent =
+        activeTemplate === "decal"
+          ? "@media print { @page { size: A4 landscape; margin: 10mm; } }"
+          : "@media print { @page { size: A4 portrait; margin: 10mm; } }";
+    }
+
+    function renderPoster() {
+      updatePageRule();
+      const targetUrl = input.value.trim() || "https://quanyitruck.com";
+      let qrSvg = "";
+      try {
+        const meta = encodeQrMatrix(targetUrl);
+        qrSvg = renderQrSvg(targetUrl, { label: `掃碼預約 ${targetUrl}`, fg: "#162436", bg: "#FFFFFF" });
+        statusText.textContent = `✓ QR 碼已就緒（Version ${meta.version}・${meta.size}×${meta.size} 向量模組）`;
+        statusText.style.color = "var(--success)";
+      } catch (err) {
+        qrSvg = `<div style="padding:18px;font-size:12px;color:#B3261E;font-weight:700;">${err.message}</div>`;
+        statusText.textContent = `⚠ ${err.message}`;
+        statusText.style.color = "var(--danger)";
+      }
+
+      const displayUrl = safeUrlDisplay(targetUrl);
+
+      if (activeTemplate === "a4") {
+        tplA4Btn.className = "btn btn-sm btn-primary";
+        tplDecalBtn.className = "btn btn-sm btn-ghost";
+        stage.innerHTML = `
+          <article class="poster-a4">
+            <div class="poster-head">
+              <div class="poster-brand">
+                <span class="poster-kicker">澳門逾 50 年老字號・明碼實價</span>
+                <div style="display:flex;align-items:center;gap:14px;margin-top:4px;">
+                  <img src="/assets/img/logo-quanyi.jpg" alt="群益" style="width:76px;height:76px;object-fit:contain;background:#FFFFFF;border:1.5px solid #DFDCD2;border-radius:12px;padding:4px;flex-shrink:0;" />
+                  <h1 class="poster-title">群益貨車</h1>
+                </div>
+                <div class="poster-sub">裝修材料・電單車運送・搬家搬運・活動包鐘</div>
+              </div>
+              <div style="text-align:right;font-size:14px;font-weight:800;color:#B54A24;padding-top:4px;">
+                不需預約<br/>致電即到！<br/>
+                <span style="display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:#EAF5EF;color:#1F6B48;font-size:12.5px;">提前留車押金 MOP 50<br/>完工原數退還</span>
+              </div>
+            </div>
+
+            <div class="poster-trucks">
+              <div class="truck-card-print">
+                <img src="/assets/img/vehicle-flatbed.jpg" alt="開篷平斗貨車" />
+                <strong>開篷平斗貨車｜裝修長料・電單車</strong>
+              </div>
+              <div class="truck-card-print">
+                <img src="/assets/img/vehicle-taillift.jpg?v=2" alt="3.5噸升降尾板車" />
+                <strong>3.5噸升降尾板車｜梳化・展架・重貨</strong>
+              </div>
+            </div>
+
+            <table class="print-price-table">
+              <thead>
+                <tr>
+                  <th>服務地區（MOP）</th>
+                  <th style="text-align:right;">每車起跳價</th>
+                  <th style="text-align:right;">每小時起跳價</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${PRICE_TABLE.map(
+                  (r) => `
+                  <tr>
+                    <td>${r.zone}</td>
+                    <td class="tabular" style="text-align:right;">MOP ${r.perTrip}</td>
+                    <td class="tabular" style="text-align:right;">MOP ${r.hourly}</td>
+                  </tr>
+                `
+                ).join("")}
+              </tbody>
+            </table>
+
+            <div class="poster-foot">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#FDE68A;margin-bottom:4px;">台長無線電叫車熱線</div>
+                <div class="hotline-big tabular">2833-3444 ／ 2836-1111</div>
+                <div class="hotline-sub tabular">陳先生專線／微信：62270378 或 6686-0656</div>
+              </div>
+              <div class="poster-qr-card">
+                ${qrSvg}
+                <strong style="font-size:13px;color:#16324F;">手機掃碼查價／預約</strong>
+                <span class="poster-qr-url">${displayUrl}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        tplA4Btn.className = "btn btn-sm btn-ghost";
+        tplDecalBtn.className = "btn btn-sm btn-primary";
+        stage.innerHTML = `
+          <article class="poster-decal">
+            <div>
+              <span class="decal-badge">在澳逾 50 年・不需預約 致電即到</span>
+              <div style="display:flex;align-items:center;gap:18px;margin-bottom:14px;flex-wrap:wrap;justify-content:flex-start;">
+                <img src="/assets/img/logo-quanyi.jpg" alt="群益" style="width:84px;height:84px;object-fit:contain;background:#FFFFFF;border-radius:14px;padding:5px;flex-shrink:0;" />
+                <h1 class="decal-title" style="margin-bottom:0;">群益貨車</h1>
+              </div>
+              <div class="decal-phones tabular">2833-3444<br/>2836-1111</div>
+              <div class="decal-services">開篷平斗・升降尾板・裝修料・電單車・搬家</div>
+              <div class="decal-note tabular">陳先生／微信：62270378　｜　澳門每車 MOP 120 起</div>
+            </div>
+            <div class="decal-qr-panel">
+              ${qrSvg}
+              <strong>掃碼查價・提前留車</strong>
+              <span class="poster-qr-url" style="font-size:12px;">${displayUrl}</span>
+            </div>
+          </article>
+        `;
+      }
+    }
+
+    input.addEventListener("input", renderPoster);
+    document.getElementById("useCurrentUrlBtn").onclick = () => {
+      input.value = window.location.origin + "/";
+      renderPoster();
+    };
+    document.getElementById("printPosterBtn").onclick = () => window.print();
+    tplA4Btn.onclick = () => { activeTemplate = "a4"; renderPoster(); };
+    tplDecalBtn.onclick = () => { activeTemplate = "decal"; renderPoster(); };
+
+    renderPoster();
+  </script>
+</body>
+</html>

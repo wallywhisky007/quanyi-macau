@@ -1,0 +1,13 @@
+{
+  "name": "quanyi-truck-dispatch",
+  "version": "1.0.0",
+  "description": "群益貨車（澳門逾50年老字號）線上預約、7車排期調度與QR海報系統",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

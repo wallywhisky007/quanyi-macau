@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>群益貨車｜司機輕量接單頁</title>
+  <link rel="icon" type="image/jpeg" href="/assets/img/logo-quanyi.jpg" />
+  <link rel="stylesheet" href="/assets/shared.css" />
+  <style>
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 86px;
+    }
+    .driver-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .job-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .job-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .job-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .driver-stats {
+        grid-template-columns: 1fr;
+      }
+      .job-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <img class="brand-logo" src="/assets/img/logo-quanyi.jpg" alt="群益貨車標誌" />
+        <span class="brand-title">群益貨車・司機輕量頁</span>
+        <div class="info-wrap">
+          <button type="button" class="info-btn" aria-label="司機免裝程式說明">i</button>
+          <div class="info-popover">
+            專為「已有車外援司機」及「兩更制夜更拍檔」而設，免安裝任何程式，經微信打開即可睇預約明細及上載簽收相。所有預約單客人已先付押金防爽約，完工後由台長退還。
+          </div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/dispatch">返回台長後台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="pageRoot"></main>
+
+  <script type="module">
+    import {
+      apiAdminLogin,
+      apiBootstrap,
+      apiPatchBooking,
+      compressImageFile,
+      getDepositBadge,
+      getServiceLabel,
+      getStatusBadge,
+      initInfoPopovers,
+      mountStateToolbar
+    } from "/assets/shared.js";
+
+    initInfoPopovers();
+
+    let uiState = mountStateToolbar("/driver", (next) => {
+      uiState = next;
+      render();
+    });
+
+    let drivers = [];
+    let bookings = [];
+    let activeDriverId = "b2";
+
+    function makeDefaultPodSvg(orderId) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <rect width="480" height="320" fill="#ECFDF5"/>
+        <rect x="36" y="46" width="408" height="228" rx="18" fill="#FFFFFF" stroke="#1F6B48" stroke-width="4"/>
+        <circle cx="240" cy="134" r="38" fill="#1F6B48"/>
+        <path d="M222 135 L235 148 L260 120" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="240" y="212" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#16324F">現場已簽收（${orderId}）</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function renderStateShell(mode) {
+      const root = document.getElementById("pageRoot");
+      if (mode === "loading") {
+        root.innerHTML = `
+          <div class="card state-panel">
+            <div class="skeleton-line" style="width:50%;margin:0 auto 14px;"></div>
+            <div class="skeleton-line" style="width:85%;"></div>
+            <div class="skeleton-line" style="width:70%;margin-bottom:0;"></div>
+          </div>
+        `;
+        return true;
+      }
+      if (mode === "error") {
+        root.innerHTML = `
+          <div class="card state-panel">
+            <div class="badge badge-danger" style="margin-bottom:10px;">網絡異常</div>
+            <div class="section-title" style="margin-bottom:14px;">未能讀取司機預約單</div>
+            <button type="button" class="btn btn-primary" id="retryBtn">重新載入</button>
+          </div>
+        `;
+        document.getElementById("retryBtn").onclick = () => loadData();
+        return true;
+      }
+      if (mode === "empty") {
+        root.innerHTML = `
+          <div class="card state-panel">
+            <div class="badge" style="margin-bottom:10px;">今日暫無補位單</div>
+            <div class="section-title" style="margin-bottom:14px;">目前尚未獲派提前預約任務</div>
+            <a class="btn btn-primary" href="/dispatch">前往台長排期台查看</a>
+          </div>
+        `;
+        return true;
+      }
+      return false;
+    }
+
+    function render() {
+      if (renderStateShell(uiState.viewMode)) return;
+
+      const eligibleDrivers = drivers.filter((d) => d.tier === "backup" || d.twoShiftPartner);
+      const drv = eligibleDrivers.find((d) => d.id === activeDriverId) || eligibleDrivers[0];
+      if (!drv) return;
+      activeDriverId = drv.id;
+
+      const myJobs = bookings.filter((b) => b.driverId === drv.id && b.status !== "cancelled");
+      const activeJobs = myJobs.filter((b) => b.status !== "completed");
+      const estIncome = myJobs.reduce((sum, b) => {
+        const gross = Number(b.finalPrice || b.estimatedMin || 0);
+        const rate = drv.tier === "backup" ? drv.commissionRate || 0.15 : b.billingMode === "company_managed" ? 0.15 : 0;
+        return sum + Math.round(gross * (1 - rate));
+      }, 0);
+
+      const root = document.getElementById("pageRoot");
+      root.innerHTML = `
+        <div class="card card-pad" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="drvSelector">切換目前司機身份</label>
+            <select id="drvSelector">
+              ${eligibleDrivers
+                .map(
+                  (d) => `<option value="${d.id}" ${d.id === drv.id ? "selected" : ""}>${d.name}${d.twoShiftPartner ? `（${d.twoShiftPartner}）` : ""}｜${d.vehicleLabel}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="driver-stats">
+          <div class="card stat-box">
+            <div class="stat-label">待完成預約單</div>
+            <div class="stat-val tabular" style="color:var(--accent);">${activeJobs.length} 單</div>
+          </div>
+          <div class="card stat-box">
+            <div class="stat-label">預計到手結算</div>
+            <div class="stat-val tabular" style="color:var(--success);">MOP ${estIncome.toLocaleString()}</div>
+          </div>
+          <div class="card stat-box">
+            <div class="stat-label">賬戶狀態</div>
+            <div class="stat-val" style="font-size:15px;padding-top:4px;">
+              ${drv.tier === "backup" ? `免月費・按金 MOP ${drv.deposit}` : `兩更合夥・核心車隊`}
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${
+            myJobs.length === 0
+              ? `<div class="card card-pad" style="text-align:center;color:var(--muted);">此司機目前暫無已指派預約單</div>`
+              : myJobs
+                  .map((b) => {
+                    const gross = Number(b.finalPrice || b.estimatedMin || 0);
+                    const rate = drv.tier === "backup" ? drv.commissionRate || 0.15 : b.billingMode === "company_managed" ? 0.15 : 0;
+                    const takeHome = Math.round(gross * (1 - rate));
+                    return `
+                    <article class="card job-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong class="tabular" style="font-size:15px;">${b.id}・${getServiceLabel(b.serviceCategory)}</strong>
+                        ${getStatusBadge(b.status)}
+                      </div>
+                      <img class="job-img" src="${b.status === "completed" && b.podPhoto ? b.podPhoto : b.cargoPhoto}" alt="貨物或簽收相片" />
+                      <div style="display:flex;flex-direction:column;gap:5px;font-size:13.5px;">
+                        <div><strong>時間：</strong>${b.date}・${b.slotLabel}</div>
+                        <div><strong>上貨：</strong>${b.pickupZone}｜${b.pickupAddress}</div>
+                        <div><strong>卸貨：</strong>${b.dropoffZone}｜${b.dropoffAddress}</div>
+                        <div><strong>貨物：</strong>${b.cargoSummary}</div>
+                        <div><strong>結算：</strong><strong class="tabular" style="color:var(--success);">預計到手 MOP ${takeHome.toLocaleString()}</strong>${rate > 0 ? `（總價 ${gross}・抽${Math.round(rate * 100)}%）` : "（100% 自收）"}</div>
+                        <div style="margin-top:4px;">${getDepositBadge(b.depositStatus, b.depositAmount)}</div>
+                      </div>
+                      <div class="job-actions">
+                        <a class="btn btn-ghost" href="tel:+853${b.customerPhone.replace(/[^0-9]/g, "")}">致電客人 ${b.customerPhone}</a>
+                        ${
+                          b.status !== "completed"
+                            ? `<button type="button" class="btn btn-success" data-complete="${b.id}">拍照簽收並完工</button>`
+                            : `<span class="badge badge-success" style="justify-content:center;min-height:44px;">✓ 已回傳簽收相</span>`
+                        }
+                      </div>
+                      ${
+                        b.status !== "completed"
+                          ? `<div style="font-size:12px;color:var(--muted);">
+                              或上載實景簽收相：<input type="file" accept="image/*" data-podfile="${b.id}" style="min-height:auto;border:none;padding:4px 0;background:transparent;" />
+                            </div>`
+                          : ""
+                      }
+                    </article>
+                  `;
+                  })
+                  .join("")
+          }
+        </div>
+      `;
+
+      document.getElementById("drvSelector").onchange = (e) => {
+        activeDriverId = e.target.value;
+        render();
+      };
+
+      document.querySelectorAll("[data-complete]").forEach((btn) => {
+        btn.onclick = async () => {
+          const id = btn.getAttribute("data-complete");
+          btn.disabled = true;
+          btn.textContent = "提交中...";
+          const res = await apiPatchBooking(id, {
+            status: "completed",
+            podPhoto: makeDefaultPodSvg(id)
+          });
+          const idx = bookings.findIndex((x) => x.id === id);
+          if (idx !== -1) bookings[idx] = res.booking;
+          if (res.drivers) drivers = res.drivers;
+          render();
+        };
+      });
+
+      document.querySelectorAll("[data-podfile]").forEach((inp) => {
+        inp.onchange = async (e) => {
+          const id = inp.getAttribute("data-podfile");
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file);
+          const res = await apiPatchBooking(id, {
+            status: "completed",
+            podPhoto: dataUrl
+          });
+          const idx = bookings.findIndex((x) => x.id === id);
+          if (idx !== -1) bookings[idx] = res.booking;
+          if (res.drivers) drivers = res.drivers;
+          render();
+        };
+      });
+    }
+
+    function renderLoginGate(errMsg = "") {
+      const root = document.getElementById("pageRoot");
+      root.innerHTML = `
+        <div class="card" style="max-width:420px;margin:40px auto;padding:24px 20px;">
+          <div class="section-title" style="margin-bottom:6px;">司機／台長登入</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">請輸入台長提供嘅通行密碼以查閱派單</div>
+          <form id="drvLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+            <input id="drvPwdInput" type="password" placeholder="請輸入密碼" required style="width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:14px;" />
+            ${errMsg ? `<div class="alert alert-danger">${errMsg}</div>` : ""}
+            <button type="submit" class="btn btn-primary" style="width:100%;">登入查看預約單</button>
+          </form>
+        </div>
+      `;
+      document.getElementById("drvLoginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await apiAdminLogin(document.getElementById("drvPwdInput").value);
+          await loadData();
+        } catch (err) {
+          renderLoginGate(err.message);
+        }
+      };
+    }
+
+    async function loadData() {
+      try {
+        const data = await apiBootstrap();
+        if (data.isProduction && !window.location.search.includes("preview=1")) {
+          const dock = document.querySelector(".state-dock");
+          if (dock) dock.remove();
+        }
+        drivers = data.drivers || [];
+        bookings = data.bookings || [];
+        render();
+      } catch (err) {
+        if (err && err.status === 401) {
+          renderLoginGate();
+          return;
+        }
+        uiState.viewMode = "error";
+        render();
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
