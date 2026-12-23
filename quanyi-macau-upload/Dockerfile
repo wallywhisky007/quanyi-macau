@@ -12,8 +12,6 @@ COPY public ./public
 
 RUN mkdir -p /data
 
-VOLUME ["/data"]
-
 EXPOSE 4190
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
