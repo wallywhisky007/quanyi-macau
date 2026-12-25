@@ -273,6 +273,10 @@
             <label for="sWechatId">公開顯示微信號</label>
             <input id="sWechatId" type="text" />
           </div>
+          <div class="field full">
+            <label for="sFbMessengerUrl">Facebook Messenger 連結（待提供，留空則顯示即將開通）</label>
+            <input id="sFbMessengerUrl" type="text" placeholder="https://m.me/你的專頁名稱（暫未提供可留空）" />
+          </div>
         </div>
         <div id="settingsFeedback" class="alert alert-success" style="display:none;">✓ 已儲存收款碼與微信設定，客人預約頁即時生效！</div>
         <button type="button" class="btn btn-primary" id="saveBocSettingsBtn" style="width:100%;">儲存收款與微信設定</button>
@@ -397,6 +401,7 @@
       document.getElementById("sBocName").value = bocSettings.bocAccountName || "群益貨車（陳先生）";
       document.getElementById("sBocPhone").value = bocSettings.bocPhone || "62270378";
       document.getElementById("sWechatId").value = bocSettings.wechatId || "62270378";
+      document.getElementById("sFbMessengerUrl").value = bocSettings.facebookMessengerUrl || "";
       document.getElementById("settingsFeedback").style.display = "none";
       bocSettingsModal.classList.add("open");
     };
@@ -423,7 +428,8 @@
         bocPhone: document.getElementById("sBocPhone").value,
         bocQrImage: draftQrImage,
         wechatId: document.getElementById("sWechatId").value,
-        wechatQrImage: draftWechatQr
+        wechatQrImage: draftWechatQr,
+        facebookMessengerUrl: document.getElementById("sFbMessengerUrl").value.trim()
       });
       bocSettings = res.settings;
       document.getElementById("settingsFeedback").style.display = "flex";

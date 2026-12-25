@@ -10,7 +10,57 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 18px 16px 96px;
+      padding: 18px 16px 104px;
+    }
+    .policy-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(154, 91, 9, 0.28);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .policy-inline-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(154, 91, 9, 0.24);
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .price-note-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .desktop-fixed-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 34;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .desktop-fixed-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .booking-layout {
       display: grid;
@@ -256,6 +306,9 @@
       display: none;
     }
     @media (max-width: 860px) {
+      .container {
+        padding-bottom: 168px;
+      }
       .booking-layout {
         grid-template-columns: 1fr;
       }
@@ -274,8 +327,12 @@
       .footer-wechat-box {
         justify-content: flex-start;
       }
+      .desktop-fixed-bar {
+        display: none;
+      }
       .mobile-sticky-bar {
         display: flex;
+        flex-direction: column;
         position: fixed;
         left: 0;
         right: 0;
@@ -283,17 +340,33 @@
         z-index: 35;
         background: var(--surface);
         border-top: 1px solid var(--border);
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+        gap: 8px;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .mobile-sticky-top {
+        display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+        gap: 10px;
+        width: 100%;
+      }
+      .mobile-sticky-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .mobile-sticky-actions .btn {
+        min-height: 40px;
+        font-size: 13px;
+        padding: 0 10px;
       }
       .desktop-submit-wrap {
         display: none;
       }
       .state-dock {
-        bottom: calc(74px + env(safe-area-inset-bottom));
+        bottom: calc(134px + env(safe-area-inset-bottom));
       }
     }
   </style>
@@ -322,12 +395,32 @@
 
   <main class="container" id="pageRoot"></main>
 
-  <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <div>
-      <div style="font-size:11.5px;color:var(--muted);font-weight:700;">參考報價・<span id="mobileDepTag">押金 MOP 50(可退)</span></div>
-      <div class="tabular" id="mobilePriceVal" style="font-size:18px;font-weight:900;color:var(--accent);">MOP 120–160</div>
+  <!-- Desktop Fixed Bottom Contact Bar -->
+  <div class="desktop-fixed-bar" id="desktopFixedBar">
+    <div class="desktop-fixed-inner">
+      <div style="font-size:13px;font-weight:700;color:var(--muted);">
+        群益貨車・即時用車或查詢報價
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a class="btn btn-accent" href="tel:+85328333444">致電 2833-3444</a>
+        <button type="button" class="btn btn-success" id="desktopInquiryBtn">WeChat／FB 查詢</button>
+      </div>
     </div>
-    <button type="button" class="btn btn-primary" id="mobileSubmitBtn" style="min-width:154px;">掃中銀碼並提交</button>
+  </div>
+
+  <!-- Mobile Fixed Bottom Bar (Quote + Quick Call + WeChat/FB) -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar">
+    <div class="mobile-sticky-top">
+      <div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;">參考報價・<span id="mobileDepTag">押金 MOP 50(可退)</span></div>
+        <div class="tabular" id="mobilePriceVal" style="font-size:18px;font-weight:900;color:var(--accent);">MOP 120–160</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="mobileSubmitBtn" style="min-height:40px;min-width:138px;font-size:13.5px;">掃碼提交預約</button>
+    </div>
+    <div class="mobile-sticky-actions">
+      <a class="btn btn-accent" href="tel:+85328333444">致電 2833-3444</a>
+      <button type="button" class="btn btn-success" id="mobileInquiryBtn">WeChat／FB 查詢</button>
+    </div>
   </div>
 
   <!-- Urgent Call Modal -->
@@ -409,6 +502,10 @@
           </div>
         </div>
 
+        <div class="policy-inline-box" style="margin-bottom:0;">
+          線上預約需先轉帳 MOP 50 留車押金，並上傳轉帳截圖；台長核對後才算成功留車。訂單完成後押金全額退還。如需取消或改期，請致電 62270378 陳先生處理退款。
+        </div>
+
         <label class="check-pill">
           <input type="checkbox" id="fDepositAck" />
           <span>我已掃中銀碼轉帳並附上 Cap 圖（知悉完工後由負責人轉帳退還）</span>
@@ -431,6 +528,31 @@
     </div>
   </div>
 
+  <!-- WeChat / Facebook Messenger Inquiry Modal -->
+  <div class="modal-backdrop" id="contactInquiryModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <span class="section-title">WeChat／Facebook 查詢</span>
+        <button type="button" class="btn-sm" id="closeInquiryModal">關閉</button>
+      </div>
+      <div class="stack" style="gap:12px;">
+        <div class="qr-box" style="flex-direction:column;align-items:center;text-align:center;gap:10px;">
+          <img id="inquiryWechatQrImg" src="/assets/img/wechat-qr.jpg" alt="群益貨車微信二維碼" style="width:180px;height:180px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#FFFFFF;" />
+          <div style="font-size:13px;font-weight:700;color:var(--muted);">掃描二維碼，或一鍵複製 WeChat 號碼</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+            <button type="button" class="btn btn-sm btn-ghost tabular" data-copy-wx="62270378">複製 62270378</button>
+            <button type="button" class="btn btn-sm btn-ghost tabular" data-copy-wx="66860656">複製 66860656</button>
+          </div>
+          <div id="inquiryCopyFeedback" style="font-size:12.5px;color:var(--success);font-weight:700;display:none;"></div>
+        </div>
+
+        <div id="inquiryFbSlot"></div>
+
+        <a class="btn btn-accent" href="tel:+85328333444" style="width:100%;">即時致電 2833-3444</a>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import {
       DEFAULT_BOC_QR_SVG,
@@ -443,6 +565,7 @@
       computeDeposit,
       estimatePrice,
       getDepositBadge,
+      getMacauTomorrowDateStr,
       getServiceLabel,
       getStatusBadge,
       getVehicleLabel,
@@ -471,8 +594,55 @@
       if (e.target === wechatZoomModal) wechatZoomModal.classList.remove("open");
     };
 
+    const contactInquiryModal = document.getElementById("contactInquiryModal");
+    document.getElementById("closeInquiryModal").onclick = () => contactInquiryModal.classList.remove("open");
+    contactInquiryModal.onclick = (e) => {
+      if (e.target === contactInquiryModal) contactInquiryModal.classList.remove("open");
+    };
+
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return Promise.resolve();
+    }
+
+    function renderFbButtonHtml(btnClass = "btn btn-ghost", extraStyle = "width:100%;") {
+      const url = String(bocSettings.facebookMessengerUrl || "").trim();
+      if (url && /^https:\/\//i.test(url)) {
+        return `<a class="${btnClass}" href="${url}" target="_blank" rel="noopener noreferrer" style="${extraStyle}">開啟 Facebook Messenger</a>`;
+      }
+      return `<button type="button" class="${btnClass}" data-fb-pending="1" style="${extraStyle}">Facebook Messenger（連結待提供）</button>`;
+    }
+
+    function openInquiryModal() {
+      document.getElementById("inquiryWechatQrImg").src = bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg";
+      document.getElementById("inquiryCopyFeedback").style.display = "none";
+      const fbSlot = document.getElementById("inquiryFbSlot");
+      fbSlot.innerHTML = renderFbButtonHtml("btn btn-ghost", "width:100%;") + `<div id="inquiryFbNote" style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px;display:none;">Facebook Messenger 連結即將開通，請先致電或加 WeChat 查詢。</div>`;
+      const pendingBtn = fbSlot.querySelector("[data-fb-pending]");
+      if (pendingBtn) {
+        pendingBtn.onclick = () => {
+          document.getElementById("inquiryFbNote").style.display = "block";
+        };
+      }
+      contactInquiryModal.classList.add("open");
+    }
+
+    document.getElementById("desktopInquiryBtn").onclick = openInquiryModal;
+    document.getElementById("mobileInquiryBtn").onclick = openInquiryModal;
+    document.querySelectorAll("[data-copy-wx]").forEach((btn) => {
+      btn.onclick = async () => {
+        const num = btn.getAttribute("data-copy-wx");
+        await copyTextWithFallback(num);
+        const fb = document.getElementById("inquiryCopyFeedback");
+        fb.textContent = `✓ 已複製 WeChat 號碼：${num}`;
+        fb.style.display = "block";
+      };
+    });
+
     const formState = {
-      date: "2026-12-14",
+      date: getMacauTomorrowDateStr(),
       slot: "afternoon",
       serviceCategory: "renovation",
       rateType: "per_trip",
@@ -515,7 +685,8 @@
       bocPhone: "62270378",
       bocQrImage: null,
       wechatId: "62270378",
-      wechatQrImage: "/assets/img/wechat-qr.jpg"
+      wechatQrImage: "/assets/img/wechat-qr.jpg",
+      facebookMessengerUrl: ""
     };
     let lastSubmittedBooking = null;
 
@@ -729,8 +900,15 @@
               台長熱線：<a href="tel:+85328333444" style="color:var(--accent);text-decoration:none;">2833-3444</a> ／ <a href="tel:+85328361111" style="color:var(--accent);text-decoration:none;">2836-1111</a>
             </div>
             <div style="font-size:13.5px;color:var(--muted);font-weight:700;" class="tabular">
-              陳先生專線／微信：62270378 或 6686-0656
+              陳先生專線／WeChat：62270378 ／ 66860656
             </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:2px;">
+              <button type="button" class="btn-sm tabular" data-footer-copy="62270378" style="min-height:34px;padding:0 11px;font-size:12.5px;">複製 62270378</button>
+              <button type="button" class="btn-sm tabular" data-footer-copy="66860656" style="min-height:34px;padding:0 11px;font-size:12.5px;">複製 66860656</button>
+              ${renderFbButtonHtml("btn-sm", "min-height:34px;padding:0 11px;font-size:12.5px;")}
+            </div>
+            <span id="footerFbNote" style="font-size:12px;color:var(--muted);display:none;">Facebook Messenger 連結即將開通，請先致電或加 WeChat 查詢。</span>
+            <span id="copyFooterWechatMsg" style="font-size:12px;color:var(--success);font-weight:700;display:none;"></span>
             <div style="display:flex;gap:14px;flex-wrap:wrap;padding-top:4px;font-size:12.5px;font-weight:700;">
               <a href="/poster" style="color:var(--primary);text-decoration:none;">海報與車身 QR 碼</a>
               <a href="/dispatch" style="color:var(--muted);text-decoration:none;">台長排期台登入</a>
@@ -739,16 +917,21 @@
           <div class="footer-wechat-box">
             <img id="footerWechatQrImg" src="${bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg"}" alt="群益貨車微信二維碼" title="點擊放大掃碼" />
             <div class="stack" style="gap:6px;">
-              <strong style="font-size:14px;">加微信直接問價</strong>
-              <span class="tabular" style="font-size:13px;color:var(--muted);font-weight:700;">微信號：${bocSettings.wechatId || "62270378"}</span>
+              <strong style="font-size:14px;">加 WeChat 直接問價</strong>
+              <span class="tabular" style="font-size:12.5px;color:var(--muted);font-weight:700;">62270378 ／ 66860656</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-sm" id="copyFooterWechatBtn" style="min-height:34px;padding:0 12px;font-size:12.5px;">複製微信號</button>
-                <button type="button" class="btn-sm" id="zoomFooterWechatBtn" style="min-height:34px;padding:0 10px;font-size:12.5px;">放大碼</button>
+                <button type="button" class="btn-sm" id="zoomFooterWechatBtn" style="min-height:34px;padding:0 12px;font-size:12.5px;">放大掃碼</button>
               </div>
-              <span id="copyFooterWechatMsg" style="font-size:12px;color:var(--success);font-weight:700;display:none;">✓ 已複製微信號</span>
             </div>
           </div>
         </footer>
+      `;
+
+      const minDateStr = getMacauTomorrowDateStr();
+      const policyBannerHtml = `
+        <div class="policy-banner">
+          線上預約需先轉帳 MOP 50 留車押金，並上傳轉帳截圖；台長核對後才算成功留車。訂單完成後押金全額退還。如需取消或改期，請致電 62270378 陳先生處理退款。
+        </div>
       `;
 
       root.innerHTML = `
@@ -756,6 +939,7 @@
           <div class="stack">
             ${confirmBannerHtml}
             ${memberQuickHtml}
+            ${policyBannerHtml}
 
             <form id="bookingForm" class="stack">
               <!-- 1. 服務類別與計費方式 -->
@@ -831,8 +1015,10 @@
 
                 <div class="field-grid">
                   <div class="field">
-                    <label for="fDate">用車日期</label>
-                    <input id="fDate" type="date" value="${formState.date}" required />
+                    <label for="fDate">用車日期（只接受聽日或之後）</label>
+                    <input id="fDate" type="date" min="${minDateStr}" value="${formState.date}" required />
+                    <small style="color:var(--muted);font-size:12px;">預設明日（${minDateStr}）；今日即時用車請致電 2833-3444</small>
+                    <div id="dateErrorAlert" class="alert alert-danger" style="display:none;padding:8px 10px;font-size:12.5px;margin-top:4px;"></div>
                   </div>
                   <div class="field">
                     <label for="fSlot">預約時段</label>
@@ -1007,6 +1193,10 @@
                 <strong class="tabular" id="desktopDepVal">MOP 50（完工退還）</strong>
               </div>
 
+              <div class="price-note-box">
+                參考價為起跳價範圍，最終收費視乎實際情況而定，包括交通狀況、貨物是否已搬好到樓下、等候時間、樓梯層數及是否需要司機幫手搬運。落單前台長會確認最終價錢。
+              </div>
+
               <div class="stack" style="gap:7px;font-size:13px;padding:12px;background:var(--surface-2);border-radius:10px;margin-bottom:14px;">
                 <div style="display:flex;justify-content:space-between;">
                   <span style="color:var(--muted);">服務</span>
@@ -1023,6 +1213,9 @@
               </div>
 
               <div class="desktop-submit-wrap">
+                <div class="policy-inline-box">
+                  線上預約需先轉帳 MOP 50 留車押金，並上傳轉帳截圖；台長核對後才算成功留車。訂單完成後押金全額退還。如需取消或改期，請致電 62270378 陳先生處理退款。
+                </div>
                 <button type="button" class="btn btn-primary" id="desktopSubmitBtn" style="width:100%;">下一步：掃中銀碼付押金</button>
               </div>
             </div>
@@ -1142,14 +1335,23 @@
         };
       }
 
-      const copyFooterWechatBtn = document.getElementById("copyFooterWechatBtn");
-      if (copyFooterWechatBtn) {
-        copyFooterWechatBtn.onclick = async () => {
-          try { await navigator.clipboard.writeText(bocSettings.wechatId || "62270378"); } catch {}
+      document.querySelectorAll("[data-footer-copy]").forEach((btn) => {
+        btn.onclick = async () => {
+          const num = btn.getAttribute("data-footer-copy");
+          await copyTextWithFallback(num);
           const msg = document.getElementById("copyFooterWechatMsg");
-          if (msg) msg.style.display = "inline";
+          if (msg) {
+            msg.textContent = `✓ 已複製 WeChat 號碼：${num}`;
+            msg.style.display = "inline";
+          }
         };
-      }
+      });
+      document.querySelectorAll("footer [data-fb-pending]").forEach((btn) => {
+        btn.onclick = () => {
+          const note = document.getElementById("footerFbNote");
+          if (note) note.style.display = "block";
+        };
+      });
       const openWechatZoom = () => {
         document.getElementById("wechatZoomImg").src = bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg";
         wechatZoomModal.classList.add("open");
@@ -1255,7 +1457,34 @@
         }
       };
 
+      const validateDateField = () => {
+        const minD = getMacauTomorrowDateStr();
+        const errBox = document.getElementById("dateErrorAlert");
+        const dateEl = document.getElementById("fDate");
+        if (dateEl) dateEl.setAttribute("min", minD);
+        if (!formState.date || formState.date < minD) {
+          if (errBox) {
+            errBox.textContent = `僅接受預約明日（${minD}）或之後的日期，今日及過去日期不可預約，請重新選擇。`;
+            errBox.style.display = "flex";
+          }
+          return false;
+        }
+        if (errBox) errBox.style.display = "none";
+        return true;
+      };
+
+      const fDateEl = document.getElementById("fDate");
+      if (fDateEl) {
+        fDateEl.addEventListener("change", validateDateField);
+        fDateEl.addEventListener("input", validateDateField);
+      }
+
       const openDepositFlow = () => {
+        if (!validateDateField()) {
+          const dateEl = document.getElementById("fDate");
+          if (dateEl) dateEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         const formEl = document.getElementById("bookingForm");
         if (!formEl.reportValidity()) return;
         const dep = computeDeposit(formState);
@@ -1304,6 +1533,12 @@
       const refundAcc = document.getElementById("fRefundAccount").value.trim();
       const ack = document.getElementById("fDepositAck").checked;
 
+      if (!formState.date || formState.date < getMacauTomorrowDateStr()) {
+        const minD = getMacauTomorrowDateStr();
+        errEl.textContent = `僅接受預約明日（${minD}）或之後的日期，請返回重新選擇用車日期。`;
+        errEl.style.display = "flex";
+        return;
+      }
       if (!formState.depositProof) {
         errEl.textContent = "請先掃描中銀收款碼轉帳，並上傳轉帳成功 Cap 圖。";
         errEl.style.display = "flex";

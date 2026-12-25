@@ -85,6 +85,18 @@ function digitsOnly(str) {
   return String(str || "").replace(/\D/g, "");
 }
 
+function getMacauDateStr(offsetDays = 0) {
+  const macauNow = new Date(Date.now() + 8 * 3600 * 1000 + offsetDays * 86400 * 1000);
+  const y = macauNow.getUTCFullYear();
+  const m = String(macauNow.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(macauNow.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getMacauTomorrowDateStr() {
+  return getMacauDateStr(1);
+}
+
 const DEFAULT_CASES = [
   {
     id: "case-1",
@@ -147,7 +159,8 @@ const INITIAL_STORE = {
     bocPhone: "62270378",
     bocQrImage: null,
     wechatId: "62270378",
-    wechatQrImage: "/assets/img/wechat-qr.jpg"
+    wechatQrImage: "/assets/img/wechat-qr.jpg",
+    facebookMessengerUrl: ""
   },
   cases: DEFAULT_CASES,
   drivers: [
@@ -558,6 +571,9 @@ function readStore() {
     if (parsed.settings.wechatQrImage === undefined || !parsed.settings.wechatQrImage) {
       parsed.settings.wechatQrImage = "/assets/img/wechat-qr.jpg";
     }
+    if (parsed.settings.facebookMessengerUrl === undefined) {
+      parsed.settings.facebookMessengerUrl = "";
+    }
   }
   if (!Array.isArray(parsed.cases)) {
     parsed.cases = DEFAULT_CASES.map((c) => ({ ...c }));
@@ -771,7 +787,8 @@ const server = http.createServer(async (req, res) => {
         bocPhone: store.settings.bocPhone,
         bocQrImage: store.settings.bocQrImage,
         wechatId: store.settings.wechatId || "62270378",
-        wechatQrImage: store.settings.wechatQrImage || null
+        wechatQrImage: store.settings.wechatQrImage || null,
+        facebookMessengerUrl: store.settings.facebookMessengerUrl || ""
       },
       cases: store.cases,
       isProduction: IS_PRODUCTION
@@ -860,6 +877,14 @@ const server = http.createServer(async (req, res) => {
           next.wechatQrImage = patch.wechatQrImage;
         }
       }
+      if (patch.facebookMessengerUrl !== undefined) {
+        const fbUrl = String(patch.facebookMessengerUrl || "").trim();
+        if (fbUrl === "" || /^https:\/\//i.test(fbUrl)) {
+          next.facebookMessengerUrl = fbUrl;
+        } else {
+          return sendJson(res, 400, { error: "Facebook Messenger 連結必須以 https:// 開頭，或留空" });
+        }
+      }
       store.settings = next;
       writeStore(store);
       return sendJson(res, 200, { settings: store.settings });
@@ -923,7 +948,13 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: "請先掃中銀收款碼並上傳轉帳 Cap 圖" });
       }
       const store = readStore();
-      const dateStr = (payload.date || "2026-12-14").slice(0, 10);
+      const dateStr = String(payload.date || "").trim().slice(0, 10);
+      const minDate = getMacauTomorrowDateStr();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || dateStr < minDate) {
+        return sendJson(res, 400, {
+          error: `僅接受預約明日（${minDate}）或之後的日期，今日及過去日期不可預約，請重新選擇用車日期。`
+        });
+      }
       const compactDate = dateStr.replace(/-/g, "").slice(2);
       const sameDayCount = store.bookings.filter((b) => b.date === dateStr).length + 1;
       const id = `MO-${compactDate}-${String(sameDayCount).padStart(2, "0")}`;

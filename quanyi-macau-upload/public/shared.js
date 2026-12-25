@@ -265,7 +265,38 @@ export async function apiPatchSettings(patch) {
   return data;
 }
 
+export function getMacauTomorrowDateStr() {
+  const macauNow = new Date(Date.now() + 8 * 3600 * 1000 + 86400 * 1000);
+  const y = macauNow.getUTCFullYear();
+  const m = String(macauNow.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(macauNow.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function initInfoPopovers() {
+  const positionPopover = (wrap) => {
+    const btn = wrap.querySelector(".info-btn");
+    const pop = wrap.querySelector(".info-popover");
+    if (!btn || !pop) return;
+    const margin = 12;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const popW = Math.min(320, Math.max(200, vw - margin * 2));
+    pop.style.width = `${popW}px`;
+    const btnRect = btn.getBoundingClientRect();
+    let left = btnRect.left - 8;
+    left = Math.max(margin, Math.min(left, vw - popW - margin));
+    pop.style.left = `${left}px`;
+    // 先放於可見位置以量度實際高度
+    const popH = Math.min(pop.offsetHeight || 140, vh * 0.6);
+    let top = btnRect.bottom + 8;
+    if (top + popH > vh - margin && btnRect.top - popH - 8 >= margin) {
+      top = btnRect.top - popH - 8;
+    }
+    top = Math.max(margin, Math.min(top, Math.max(margin, vh - popH - margin)));
+    pop.style.top = `${top}px`;
+  };
+
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".info-btn");
     if (btn) {
@@ -273,10 +304,31 @@ export function initInfoPopovers() {
       const wrap = btn.closest(".info-wrap");
       const wasOpen = wrap.classList.contains("open");
       document.querySelectorAll(".info-wrap.open").forEach((el) => el.classList.remove("open"));
-      if (!wasOpen) wrap.classList.add("open");
+      if (!wasOpen) {
+        wrap.classList.add("open");
+        positionPopover(wrap);
+      }
       return;
     }
     if (!e.target.closest(".info-popover")) {
+      document.querySelectorAll(".info-wrap.open").forEach((el) => el.classList.remove("open"));
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    document.querySelectorAll(".info-wrap.open").forEach((wrap) => positionPopover(wrap));
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      document.querySelectorAll(".info-wrap.open").forEach((wrap) => positionPopover(wrap));
+    },
+    true
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
       document.querySelectorAll(".info-wrap.open").forEach((el) => el.classList.remove("open"));
     }
   });
