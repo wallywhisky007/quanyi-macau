@@ -1120,6 +1120,65 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+function getPublicOrigin(req) {
+  const configured = String(process.env.PUBLIC_BASE_URL || "").trim().replace(/\/+$/, "");
+  if (configured) return configured;
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || `127.0.0.1:${PORT}`).split(",")[0].trim();
+  const forwardedProto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+  const proto = forwardedProto || (IS_PRODUCTION ? "https" : "http");
+  return `${proto}://${host}`;
+}
+
+const NOINDEX_ROUTES = new Set([
+  "/dispatch",
+  "/driver",
+  "/poster",
+  "/redesign-preview",
+  "/mobile-preview"
+]);
+
+  if (req.method === "GET" && pathname === "/robots.txt") {
+    const origin = getPublicOrigin(req);
+    const body = [
+      "User-agent: *",
+      "Allow: /",
+      "Disallow: /dispatch",
+      "Disallow: /driver",
+      "Disallow: /redesign-preview",
+      "Disallow: /mobile-preview",
+      "Disallow: /poster",
+      "Disallow: /api/",
+      `Sitemap: ${origin}/sitemap.xml`
+    ].join("\n") + "\n";
+    res.writeHead(200, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
+    });
+    res.end(body);
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/sitemap.xml") {
+    const origin = getPublicOrigin(req);
+    const lastmod = getMacauDateStr(0);
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${origin}/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+    res.writeHead(200, {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
+    });
+    res.end(xml);
+    return;
+  }
+
   let relFile = null;
   if (pathname === "/") relFile = "index.html";
   else if (pathname === "/dispatch") relFile = "dispatch.html";
@@ -1149,12 +1208,16 @@ const server = http.createServer(async (req, res) => {
   }
 
   const ext = path.extname(fullPath).toLowerCase();
-  res.writeHead(200, {
+  const headers = {
     "Content-Type": MIME[ext] || "application/octet-stream",
     "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
     "Pragma": "no-cache",
     "Expires": "0"
-  });
+  };
+  if (NOINDEX_ROUTES.has(pathname)) {
+    headers["X-Robots-Tag"] = "noindex, nofollow";
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(fullPath).pipe(res);
 });
 
