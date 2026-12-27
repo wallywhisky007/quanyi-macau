@@ -155,12 +155,13 @@ function makeCargoSvg(label, bgHex, accentHex) {
 
 const INITIAL_STORE = {
   settings: {
-    bocAccountName: "群益貨車（陳先生）",
+    bocAccountName: "陳*煒",
     bocPhone: "62270378",
+    bocAccountNumber: "185000375238616",
     bocQrImage: null,
     wechatId: "62270378",
     wechatQrImage: "/assets/img/wechat-qr.jpg",
-    facebookMessengerUrl: ""
+    facebookMessengerUrl: "https://m.me/109868321831581"
   },
   cases: DEFAULT_CASES,
   drivers: [
@@ -571,8 +572,14 @@ function readStore() {
     if (parsed.settings.wechatQrImage === undefined || !parsed.settings.wechatQrImage) {
       parsed.settings.wechatQrImage = "/assets/img/wechat-qr.jpg";
     }
-    if (parsed.settings.facebookMessengerUrl === undefined) {
-      parsed.settings.facebookMessengerUrl = "";
+    if (!parsed.settings.facebookMessengerUrl) {
+      parsed.settings.facebookMessengerUrl = "https://m.me/109868321831581";
+    }
+    if (!parsed.settings.bocAccountNumber) {
+      parsed.settings.bocAccountNumber = "185000375238616";
+    }
+    if (!parsed.settings.bocAccountName || parsed.settings.bocAccountName === "群益貨車（陳先生）") {
+      parsed.settings.bocAccountName = "陳*煒";
     }
   }
   if (!Array.isArray(parsed.cases)) {
@@ -665,11 +672,22 @@ function readBody(req) {
 }
 
 const SLOT_LABELS = {
+  day: "日間營業（08:00–19:00）",
+  after_19: "19:00 後夜間（雙倍起計・晚上無實價）",
   morning: "早更（08:00–12:30）",
   afternoon: "午更（13:00–17:30）",
   evening: "晚更（18:00–22:00）",
   latenight: "凌晨撤場（22:30–03:30）"
 };
+
+function isNightSlot(payload) {
+  const t = String(payload.pickupTime || "").trim();
+  if (/^\d{2}:\d{2}/.test(t)) {
+    const h = Number(t.slice(0, 2));
+    return h >= 19 || h < 8;
+  }
+  return payload.slot === "after_19" || payload.slot === "latenight";
+}
 
 function getHigherZoneRow(pickupZone, dropoffZone) {
   const p = PRICE_TABLE.find((r) => r.zone === pickupZone) || PRICE_TABLE[0];
@@ -693,11 +711,15 @@ function estimateFare(payload) {
   if (payload.helperCount === "1" || payload.helperCount === 1) {
     base += 140;
   }
-  if (payload.slot === "latenight") base += 150;
+
+  if (isNightSlot(payload)) {
+    const nightBase = Math.round(base * 2);
+    return { min: nightBase, max: null, isNight: true };
+  }
 
   const min = Math.round(base);
   const max = Math.round((base + 40) / 10) * 10;
-  return { min, max };
+  return { min, max, isNight: false };
 }
 
 const MIME = {
@@ -785,10 +807,11 @@ const server = http.createServer(async (req, res) => {
       settings: {
         bocAccountName: store.settings.bocAccountName,
         bocPhone: store.settings.bocPhone,
+        bocAccountNumber: store.settings.bocAccountNumber || "185000375238616",
         bocQrImage: store.settings.bocQrImage,
         wechatId: store.settings.wechatId || "62270378",
         wechatQrImage: store.settings.wechatQrImage || null,
-        facebookMessengerUrl: store.settings.facebookMessengerUrl || ""
+        facebookMessengerUrl: store.settings.facebookMessengerUrl || "https://m.me/109868321831581"
       },
       cases: store.cases,
       isProduction: IS_PRODUCTION
@@ -945,7 +968,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: "請填齊起點、終點、聯絡人及電話" });
       }
       if (!payload.depositProof || typeof payload.depositProof !== "string" || !payload.depositProof.startsWith("data:image/")) {
-        return sendJson(res, 400, { error: "請先掃中銀收款碼並上傳轉帳 Cap 圖" });
+        return sendJson(res, 400, { error: "請先轉帳留車押金並上傳轉帳截圖" });
       }
       const store = readStore();
       const dateStr = String(payload.date || "").trim().slice(0, 10);
@@ -970,12 +993,19 @@ const server = http.createServer(async (req, res) => {
             );
       const depositProof = payload.depositProof;
 
+      const nightFlag = isNightSlot(payload);
+      const timeStr = String(payload.pickupTime || "").trim();
+      const computedSlotLabel = timeStr
+        ? `${timeStr}（${nightFlag ? "19:00後雙倍・晚上無實價" : "日間 08:00–19:00"}）`
+        : SLOT_LABELS[payload.slot] || SLOT_LABELS.day;
+
       const newBooking = {
         id,
         createdAt: new Date().toISOString(),
         date: dateStr,
-        slot: payload.slot || "afternoon",
-        slotLabel: SLOT_LABELS[payload.slot] || SLOT_LABELS.afternoon,
+        pickupTime: timeStr || "",
+        slot: nightFlag ? "after_19" : payload.slot || "day",
+        slotLabel: computedSlotLabel,
         serviceCategory: payload.serviceCategory || "moving",
         rateType: payload.rateType === "hourly" ? "hourly" : "per_trip",
         hours: Math.max(1, Math.min(8, Number(payload.hours || 1))),
@@ -996,6 +1026,7 @@ const server = http.createServer(async (req, res) => {
         companyTitle: String(payload.companyTitle || "").trim(),
         estimatedMin: fare.min,
         estimatedMax: fare.max,
+        isNightRate: Boolean(fare.isNight),
         finalPrice: null,
         billingMode: payload.companyTitle ? "company_managed" : "driver_100",
         commissionRate: payload.companyTitle ? 0.15 : 0,
@@ -1003,7 +1034,7 @@ const server = http.createServer(async (req, res) => {
         status: "pending",
         podPhoto: null,
         depositAmount,
-        depositMethod: "中銀掃碼Cap圖",
+        depositMethod: "直接轉帳截圖",
         depositRef: String(payload.depositRef || "").trim(),
         refundAccount: String(payload.refundAccount || payload.customerPhone).trim(),
         depositProof,
@@ -1094,6 +1125,8 @@ const server = http.createServer(async (req, res) => {
   else if (pathname === "/dispatch") relFile = "dispatch.html";
   else if (pathname === "/driver") relFile = "driver.html";
   else if (pathname === "/poster") relFile = "poster.html";
+  else if (pathname === "/redesign-preview") relFile = "redesign-preview.html";
+  else if (pathname === "/mobile-preview") relFile = "mobile-preview.html";
   else if (pathname.startsWith("/assets/")) relFile = pathname.replace("/assets/", "");
 
   if (!relFile) {

@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>群益貨車｜澳門逾五十年老字號・線上預約</title>
+  <meta name="description" content="群益貨車在澳門經營逾五十年，營業時間 08:00–19:00（晚 7 點後雙倍起計）。搬家、電單車運送、活動包鐘、裝修材料明碼實價，即致電 2833-3444 或線上預約。" />
+  <meta property="og:title" content="群益貨車｜外賣有時仲會遲到，群益五十年準時唔走數" />
+  <meta property="og:description" content="澳門六區透明價目（MOP 120 起），升降尾板免加費。營業 08:00–19:00，立即線上預約或聯絡 2833-3444。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://quanyi-macau-production.up.railway.app/assets/img/hero-macau-heritage.jpg" />
+  <link rel="icon" type="image/jpeg" href="/assets/img/logo-quanyi.jpg" />
+  <style>
+    /* ================================================================
+       澳門復古街牌 × 現代極簡 (Macau Heritage Street Plaque × Minimal)
+       ================================================================ */
+    :root {
+      --bg: #F7F4ED;
+      --bg-alt: #EFECE3;
+      --surface: #FFFFFF;
+      --surface-2: #F4F1EA;
+      --surface-3: #E9E4D8;
+      --border: #E3DDD0;
+      --border-strong: #C9C1B0;
+      --plaque-blue: #1D4B7A;
+      --plaque-blue-soft: rgba(29, 75, 122, 0.08);
+      --plaque-blue-line: rgba(29, 75, 122, 0.28);
+      --primary: #B92B24;
+      --primary-hover: #9E231D;
+      --primary-fg: #FFFFFF;
+      --primary-soft: rgba(185, 43, 36, 0.08);
+      --ink: #1A2129;
+      --ink-soft: #3D454E;
+      --muted: #5F6368;
+      --success: #1D6344;
+      --success-soft: #E8F3ED;
+      --danger: #B3261E;
+      --danger-soft: #FDECEB;
+      --notice-bg: #FDF6E3;
+      --notice-border: #E5C98B;
+      --notice-ink: #5A3E0A;
+      --notice-accent: #B7791F;
+      --font-display: "Songti TC", "Noto Serif TC", "PMingLiU", "STSong", Georgia, serif;
+      --font-body: "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 10px rgba(26, 33, 41, 0.04);
+      --shadow-md: 0 8px 26px rgba(26, 33, 41, 0.07);
+      --shadow-lg: 0 20px 48px rgba(26, 33, 41, 0.16);
+      --glass-bar: rgba(247, 244, 237, 0.92);
+      --glass-bottom: rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== Top Navigation ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass-bar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-tile {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .plaque-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--plaque-blue);
+      box-shadow: inset 0 0 0 1px var(--bg), inset 0 0 0 2px var(--plaque-blue-line);
+      background: var(--surface);
+      color: var(--plaque-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== Buttons ==================== */
+    .btn, button, a.btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:hover, button:hover {
+      border-color: var(--plaque-blue);
+    }
+
+    .btn:active, button:active {
+      transform: scale(0.985);
+    }
+
+    .btn.btn-primary,
+    button.btn-primary,
+    a.btn.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn.btn-primary:hover,
+    button.btn-primary:hover,
+    a.btn.btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.btn-plaque,
+    a.btn.btn-plaque {
+      background: var(--surface);
+      border-color: var(--plaque-blue-line);
+      color: var(--plaque-blue);
+    }
+
+    .btn.btn-plaque:hover,
+    a.btn.btn-plaque:hover {
+      background: var(--plaque-blue-soft);
+      border-color: var(--plaque-blue);
+    }
+
+    .btn.btn-success,
+    button.btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .btn.btn-ghost,
+    button.btn-ghost {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-sm,
+    a.btn.btn-sm,
+    button.btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==================== Container & Sections ==================== */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* ==================== Section 1: Brand Hero ==================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+      gap: 36px;
+      align-items: center;
+      padding: 12px 0 8px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--plaque-blue);
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .hero-point {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-point-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .hero-art-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1.5px solid var(--plaque-blue-line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-art-inner {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #F7F4ED;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-art-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-art-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Street-Plaque Divider */
+    .plaque-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--plaque-blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .plaque-divider::before,
+    .plaque-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+      opacity: 0.7;
+    }
+
+    /* ==================== Section 2: Interactive 6-Zone Price Cards ==================== */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .hours-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--notice-ink);
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .segmented button {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--plaque-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .zone-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 78px;
+      box-shadow: var(--shadow-sm);
+      white-space: normal;
+      transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    .zone-card:hover {
+      border-color: var(--plaque-blue);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .zone-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary) inset, var(--shadow-sm);
+    }
+
+    .zone-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .zone-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .zone-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .zone-amount {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--plaque-blue);
+      line-height: 1.1;
+    }
+
+    .zone-card.selected .zone-amount {
+      color: var(--primary);
+    }
+
+    .zone-mobile-toggle {
+      display: none;
+    }
+
+    /* ==================== Section 3: Centered 3-Step Booking Wizard ==================== */
+    .wizard-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-margin-top: 78px;
+    }
+
+    .wizard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wizard-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .w-step-btn {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .w-step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .w-step-btn.done {
+      border-color: var(--plaque-blue-line);
+      background: var(--plaque-blue-soft);
+      color: var(--plaque-blue);
+    }
+
+    .live-quote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .live-quote-pill strong {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+
+    .wizard-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--plaque-blue);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .wizard-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wizard-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-badge-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--plaque-blue);
+      border: 1px solid var(--plaque-blue-line);
+      background: var(--plaque-blue-soft);
+      border-radius: 5px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+    }
+
+    .wizard-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Warm Soft-Yellow WeChat Confirmation Banner (User Request #7) */
+    .wechat-notice-bar {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      border-left: 4px solid var(--notice-accent);
+      color: var(--notice-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wechat-notice-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wechat-notice-text strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--notice-ink);
+      line-height: 1.45;
+    }
+
+    .wechat-notice-text span {
+      font-size: 12px;
+      color: #6B5118;
+      line-height: 1.5;
+    }
+
+    .night-callout {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      color: var(--notice-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .price-note-strip {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Minimal SVG Icon Service & Vehicle Cards */
+    .service-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .icon-option-card {
+      padding: 15px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: normal;
+      min-height: 108px;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .icon-option-card:hover {
+      border-color: var(--plaque-blue);
+    }
+
+    .icon-option-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary) inset;
+    }
+
+    .icon-glyph {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--plaque-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-option-card.active .icon-glyph {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .icon-option-card strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .icon-option-card small {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .vehicle-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .veh-option-card {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      white-space: normal;
+      min-height: 92px;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .veh-option-card:hover {
+      border-color: var(--plaque-blue);
+    }
+
+    .veh-option-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary) inset;
+    }
+
+    .veh-glyph {
+      width: 52px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--plaque-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .veh-option-card.active .veh-glyph {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    /* Form Controls */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--plaque-blue);
+      box-shadow: 0 0 0 3px var(--plaque-blue-soft);
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .rate-btn {
+      min-height: 50px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+    }
+
+    .rate-btn strong {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .rate-btn small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .rate-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .check-pill {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .check-pill input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .photo-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview {
+      width: 84px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .photo-preview.visible {
+      display: block;
+    }
+
+    /* Step 3 Summary Card */
+    .summary-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-price {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .deposit-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .summary-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 18px;
+      font-size: 13px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-meta-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .summary-meta-item span {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .summary-meta-item strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Direct Transfer Card inside Deposit Modal (User Request #6) */
+    .transfer-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1.5px solid var(--plaque-blue-line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .transfer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .transfer-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .transfer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .transfer-meta span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .transfer-meta strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    /* Wizard Nav Footer */
+    .wizard-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Alerts & Badges */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(179, 38, 30, 0.35);
+    }
+
+    .alert-soft {
+      background: var(--plaque-blue-soft);
+      color: var(--plaque-blue);
+      border: 1px solid var(--plaque-blue-line);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
+    }
+
+    /* ==================== Section 4: Refined Footer ==================== */
+    .footer-card {
+      padding: 24px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-qr-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .footer-qr-box img {
+      width: 108px;
+      height: 108px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    /* ==================== Info Popover (Viewport-Clamped, Mobile Safe) ==================== */
+    .info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-btn {
+      min-height: 26px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--plaque-blue);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .info-popover {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: auto !important;
+      z-index: 98;
+      width: min(320px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
+      max-height: 60vh;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      background: var(--surface);
+      border: 1px solid var(--plaque-blue-line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .info-wrap.open .info-popover {
+      display: block;
+    }
+
+    /* ==================== Fixed Bottom Contact Bar ==================== */
+    .bottom-contact-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 34;
+      background: var(--glass-bottom);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-contact-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==================== Modals ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 82;
+      background: rgba(15, 18, 22, 0.72);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--plaque-blue);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .state-panel {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 34px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==================== Responsive (Mobile 360px–430px) ==================== */
+    @media (max-width: 880px) {
+      .topbar-inner {
+        padding: 9px 14px;
+      }
+      .brand-name {
+        font-size: 17px;
+      }
+      .plaque-badge {
+        display: none;
+      }
+      .btn-top-call {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .page-shell {
+        padding: 18px 14px 104px;
+        gap: 30px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 4px 0 0;
+      }
+      .hero-cta-row {
+        width: 100%;
+      }
+      .hero-cta-row .btn {
+        flex: 1;
+        min-width: 140px;
+      }
+      .zone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .zone-card {
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        min-height: 82px;
+      }
+      .zone-price {
+        align-items: flex-start;
+      }
+      .zone-amount {
+        font-size: 21px;
+      }
+      .zone-card.extra-zone {
+        display: none;
+      }
+      .zone-grid.expanded .zone-card.extra-zone {
+        display: flex;
+      }
+      .zone-mobile-toggle {
+        display: inline-flex;
+        align-self: center;
+      }
+      .wizard-card {
+        padding: 18px 16px;
+      }
+      .service-icon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vehicle-icon-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-grid,
+      .summary-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-card {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+      }
+      .bottom-contact-hint {
+        display: none;
+      }
+      .bottom-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .bottom-actions .btn {
+        width: 100%;
+        min-height: 42px;
+        font-size: 13.5px;
+        padding: 0 10px;
+      }
+      .hours-note {
+        border-radius: 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .logo-tile {
+        width: 36px;
+        height: 36px;
+      }
+      .wizard-nav {
+        flex-wrap: wrap;
+      }
+      .wizard-nav .btn-next {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="logo-tile">
+          <img src="/assets/img/logo-quanyi.jpg" alt="群益貨車標誌" />
+        </div>
+        <span class="brand-name">群益貨車</span>
+        <span class="plaque-badge">始於七十年代 · 澳門</span>
+        <div class="info-wrap">
+          <button type="button" class="info-btn" aria-label="預約及押金說明">i</button>
+          <div class="info-popover">
+            <strong>營業時間 08:00–19:00｜晚 7 點後雙倍起計</strong><br />
+            • 即時用車請直撥 2833-3444 或 2836-1111。<br />
+            • 提前留車請先轉帳 MOP 50 留車押金並上傳截圖；押金用於留車，用車當日現場轉帳予司機。<br />
+            • 線上預約後，請加陳先生微信確認 Booking。
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm btn-top-call tabular" href="tel:+85328333444">2833-3444</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="pageRoot"></main>
+
+  <!-- Fixed Bottom Contact Bar (Desktop & Mobile) -->
+  <div class="bottom-contact-bar" id="bottomContactBar">
+    <div class="bottom-contact-inner">
+      <span class="bottom-contact-hint" style="font-size:13px;font-weight:700;color:var(--muted);">
+        群益貨車・營業 08:00–19:00・晚 7 點後雙倍起計（晚上無實價）
+      </span>
+      <div class="bottom-actions">
+        <a class="btn btn-plaque" href="tel:+85328333444">致電 2833-3444</a>
+        <button type="button" class="btn btn-success" id="openInquiryBottomBtn">WeChat／FB 查詢</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WeChat / Facebook Messenger Inquiry Modal -->
+  <div class="modal-backdrop" id="contactInquiryModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <span class="wizard-title" style="font-size:17px;">WeChat／Facebook 查詢</span>
+        <button type="button" class="btn-sm" id="closeInquiryModal">關閉</button>
+      </div>
+      <div class="qr-panel">
+        <img id="inquiryWechatQrImg" src="/assets/img/wechat-qr.jpg" alt="群益貨車微信二維碼" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#FFFFFF;" />
+        <div style="font-size:13px;font-weight:700;color:var(--muted);">掃描二維碼，或一鍵複製 WeChat 號碼</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+          <button type="button" class="btn btn-sm btn-ghost tabular" data-copy-wx="62270378">複製 62270378</button>
+          <button type="button" class="btn btn-sm btn-ghost tabular" data-copy-wx="66860656">複製 66860656</button>
+        </div>
+        <div id="inquiryCopyFeedback" style="font-size:12.5px;color:var(--success);font-weight:700;display:none;"></div>
+      </div>
+      <a class="btn btn-plaque" id="inquiryFbLink" href="https://m.me/109868321831581" target="_blank" rel="noopener noreferrer" style="width:100%;">Facebook Messenger 查詢</a>
+      <a class="btn btn-primary" href="tel:+85328333444" style="width:100%;">即時致電 2833-3444</a>
+    </div>
+  </div>
+
+  <!-- Direct Transfer Deposit Modal (No QR Code, Direct Bank Transfer) -->
+  <div class="modal-backdrop" id="depositModal">
+    <div class="modal-box" style="max-width:500px;">
+      <div class="modal-head">
+        <div class="wizard-title-row">
+          <span class="wizard-title" style="font-size:17px;">直接轉帳留車押金</span>
+          <div class="info-wrap">
+            <button type="button" class="info-btn" aria-label="押金說明">i</button>
+            <div class="info-popover">
+              線上預約 MOP 50 為留車押金，請直接轉帳至以下收款帳號並上傳成功截圖；用車當日現場轉帳予司機。預約後請加陳先生微信確認 Booking。
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-sm" id="closeDepositModal">關閉</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:var(--success-soft);color:var(--success);font-weight:800;gap:8px;flex-wrap:wrap;">
+        <span>留車押金（現場轉帳予司機）</span>
+        <span class="tabular" id="modalDepositAmount" style="font-size:19px;">MOP 50</span>
+      </div>
+
+      <div class="transfer-card">
+        <div class="transfer-row">
+          <div class="transfer-meta">
+            <span>收款戶口</span>
+            <strong id="transferNameText">陳*煒</strong>
+          </div>
+        </div>
+        <div class="transfer-row">
+          <div class="transfer-meta">
+            <span>直接轉帳手機號</span>
+            <strong class="tabular" id="transferPhoneText">62270378</strong>
+          </div>
+          <button type="button" class="btn-sm btn-plaque" data-copy-transfer="62270378">複製手機號</button>
+        </div>
+        <div class="transfer-row">
+          <div class="transfer-meta">
+            <span>直接轉帳銀行帳號</span>
+            <strong class="tabular" id="transferAcctText">185000375238616</strong>
+          </div>
+          <button type="button" class="btn-sm btn-plaque" data-copy-transfer="185000375238616">複製帳號</button>
+        </div>
+        <div id="copyTransferMsg" style="font-size:12.5px;color:var(--success);font-weight:700;display:none;"></div>
+      </div>
+
+      <div class="field">
+        <label for="fDepositProof">上傳轉帳成功截圖（必填）</label>
+        <div class="photo-box">
+          <input id="fDepositProof" type="file" accept="image/*" style="min-height:auto;border:none;padding:0;background:transparent;" />
+          <img id="depProofPreview" class="photo-preview" alt="轉帳截圖預覽" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fDepositRef">轉帳參考尾數（選填）</label>
+        <input id="fDepositRef" type="text" placeholder="例如：尾數 9051" />
+      </div>
+
+      <div class="wechat-notice-bar">
+        <div class="wechat-notice-text">
+          <strong>線上預約後，請加陳先生微信，確認Booking</strong>
+          <span>留車押金 MOP 50，用車當日現場轉帳予司機。</span>
+        </div>
+      </div>
+
+      <label class="check-pill" style="background:var(--surface);">
+        <input type="checkbox" id="fDepositAck" />
+        <span style="font-size:12.5px;">我已完成轉帳並附上截圖，並知悉預約後需加陳先生微信確認 Booking</span>
+      </label>
+
+      <div id="depModalError" class="alert alert-danger" style="display:none;"></div>
+      <button type="button" class="btn btn-primary" id="confirmDepositSubmitBtn" style="width:100%;">確認提交預約</button>
+    </div>
+  </div>
+
+  <!-- WeChat QR Zoom Modal -->
+  <div class="modal-backdrop" id="wechatZoomModal">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <div class="modal-head">
+        <span class="wizard-title" style="font-size:17px;">掃描或長按加入陳先生微信</span>
+        <button type="button" class="btn-sm" id="closeWechatZoomModal">關閉</button>
+      </div>
+      <img id="wechatZoomImg" src="/assets/img/wechat-qr.jpg" alt="群益貨車微信二維碼放大" style="width:100%;max-width:340px;height:auto;border-radius:12px;border:1px solid var(--border);background:#FFFFFF;margin:0 auto;display:block;" />
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      PRICE_TABLE,
+      apiCreateBooking,
+      apiPublicBootstrap,
+      compressImageFile,
+      computeDeposit,
+      estimatePrice,
+      getMacauTomorrowDateStr,
+      getServiceLabel,
+      getStatusBadge,
+      getVehicleLabel,
+      initInfoPopovers,
+      isNightTime
+    } from "/assets/shared.js";
+
+    initInfoPopovers();
+
+    const FB_MESSENGER_DEFAULT = "https://m.me/109868321831581";
+    const WECHAT_NOTICE_TITLE = "線上預約後，請加陳先生微信，確認Booking";
+    const WECHAT_NOTICE_SUB = "線上預約押金 MOP 50 作留車用途，屆時現場轉帳予司機。如需取消或改期，請聯絡 62270378 陳先生。";
+    const PRICE_NOTE_DAY =
+      "營業時間為 08:00–19:00。參考價為日間起跳價範圍，最終收費視乎實際情況而定，包括交通狀況、貨物是否已搬好到樓下、等候時間、樓梯層數及是否需要司機幫手搬運。";
+    const PRICE_NOTE_NIGHT =
+      "已選擇 19:00 後夜間時段：晚 7 點後價錢全部雙倍（×2）起計，估價將於雙倍基礎上視乎現場情況由司機再調整（晚上無實價）。";
+
+    const DAY_TIMES = [
+      "08:00", "08:30", "09:00", "09:30", "10:00", "10:30",
+      "11:00", "11:30", "12:00", "12:30", "13:00", "13:30",
+      "14:00", "14:30", "15:00", "15:30", "16:00", "16:30",
+      "17:00", "17:30", "18:00", "18:30"
+    ];
+    const NIGHT_TIMES = [
+      "19:00", "19:30", "20:00", "20:30", "21:00", "21:30",
+      "22:00", "22:30", "23:00", "23:30", "00:00"
+    ];
+
+    const ICONS = {
+      moving: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+      motorcycle: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h3l2 5.5"/><path d="M8.5 17.5h5l3-6H11l-2.5 3"/><path d="M12 6h3"/></svg>`,
+      event_hourly: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      renovation: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>`,
+      flatbed: `<svg width="36" height="28" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h23V8H2z"/><path d="M25 10h7l5 5v3h-12"/><path d="M2 18v3h35v-3"/><circle cx="9" cy="22" r="3"/><circle cx="31" cy="22" r="3"/><path d="M6 12h15"/></svg>`,
+      taillift: `<svg width="36" height="28" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h20V9H5z"/><path d="M25 10h7l5 5v3h-12"/><path d="M2 7v14h3"/><path d="M5 18v3h32v-3"/><circle cx="11" cy="22" r="3"/><circle cx="31" cy="22" r="3"/><path d="M2 13h3"/></svg>`
+    };
+
+    const viewState = {
+      step: 1,
+      priceMode: "perTrip",
+      zonesExpanded: false,
+      loadError: false
+    };
+
+    const formState = {
+      date: getMacauTomorrowDateStr(),
+      pickupTime: "14:00",
+      slot: "day",
+      serviceCategory: "moving",
+      rateType: "per_trip",
+      hours: 2,
+      pickupZone: "澳門",
+      pickupAddress: "",
+      dropoffZone: "澳門",
+      dropoffAddress: "",
+      vehicleType: "flatbed_35",
+      heightLimit19: false,
+      needTailLift: false,
+      stairsFloors: 0,
+      helperCount: 0,
+      helperOtherNote: "",
+      cargoSummary: "",
+      cargoPhoto: "",
+      customerName: "",
+      customerPhone: "",
+      companyTitle: "",
+      notes: "",
+      depositRef: "",
+      depositProof: ""
+    };
+
+    let bocSettings = {
+      bocAccountName: "陳*煒",
+      bocPhone: "62270378",
+      bocAccountNumber: "185000375238616",
+      wechatId: "62270378",
+      wechatQrImage: "/assets/img/wechat-qr.jpg",
+      facebookMessengerUrl: FB_MESSENGER_DEFAULT
+    };
+    let lastSubmittedBooking = null;
+    let stepErrorMsg = "";
+
+    function getFbUrl() {
+      const url = String(bocSettings.facebookMessengerUrl || "").trim();
+      return /^https:\/\//i.test(url) ? url : FB_MESSENGER_DEFAULT;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return Promise.resolve();
+    }
+
+    function getQuoteInfo() {
+      const est = estimatePrice(formState);
+      if (est.isNight) {
+        return {
+          text: `MOP ${est.min} 起`,
+          isNight: true,
+          note: PRICE_NOTE_NIGHT
+        };
+      }
+      return {
+        text: est.hasCustomHelper ? `MOP ${est.min}–${est.max} 起` : `MOP ${est.min}–${est.max}`,
+        isNight: false,
+        note: PRICE_NOTE_DAY
+      };
+    }
+
+    function updateQuoteUI() {
+      const q = getQuoteInfo();
+      const qPill = document.getElementById("wizardLivePrice");
+      const qTag = document.getElementById("wizardNightTag");
+      const sPrice = document.getElementById("step3SummaryPrice");
+      const sNote = document.getElementById("step3PriceNote");
+      const tNightCallout = document.getElementById("step1NightCallout");
+      const hw = document.getElementById("heightConflictWarn");
+
+      if (qPill) qPill.textContent = q.text;
+      if (qTag) qTag.style.display = q.isNight ? "inline-flex" : "none";
+      if (sPrice) sPrice.textContent = q.text;
+      if (sNote) sNote.textContent = q.note;
+      if (tNightCallout) tNightCallout.style.display = q.isNight ? "block" : "none";
+      if (hw) hw.style.display = formState.heightLimit19 ? "flex" : "none";
+    }
+
+    /* Modals */
+    const contactInquiryModal = document.getElementById("contactInquiryModal");
+    const depositModal = document.getElementById("depositModal");
+    const wechatZoomModal = document.getElementById("wechatZoomModal");
+
+    const closeModal = (m) => m.classList.remove("open");
+    [contactInquiryModal, depositModal, wechatZoomModal].forEach((m) => {
+      m.onclick = (e) => { if (e.target === m) closeModal(m); };
+    });
+    document.getElementById("closeInquiryModal").onclick = () => closeModal(contactInquiryModal);
+    document.getElementById("closeDepositModal").onclick = () => closeModal(depositModal);
+    document.getElementById("closeWechatZoomModal").onclick = () => closeModal(wechatZoomModal);
+
+    function openInquiryModal() {
+      document.getElementById("inquiryWechatQrImg").src = bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg";
+      document.getElementById("inquiryCopyFeedback").style.display = "none";
+      document.getElementById("inquiryFbLink").href = getFbUrl();
+      contactInquiryModal.classList.add("open");
+    }
+
+    document.getElementById("openInquiryBottomBtn").onclick = openInquiryModal;
+    document.querySelectorAll("[data-copy-wx]").forEach((btn) => {
+      btn.onclick = async () => {
+        const num = btn.getAttribute("data-copy-wx");
+        await copyText(num);
+        const fb = document.getElementById("inquiryCopyFeedback");
+        fb.textContent = `已複製 WeChat 號碼：${num}`;
+        fb.style.display = "block";
+      };
+    });
+
+    document.querySelectorAll("[data-copy-transfer]").forEach((btn) => {
+      btn.onclick = async () => {
+        const val = btn.getAttribute("data-copy-transfer");
+        await copyText(val);
+        const msg = document.getElementById("copyTransferMsg");
+        msg.textContent = `已複製：${val}`;
+        msg.style.display = "block";
+      };
+    });
+
+    function renderWechatBanner(showBtn = true) {
+      return `
+        <div class="wechat-notice-bar">
+          <div class="wechat-notice-text">
+            <strong>${WECHAT_NOTICE_TITLE}</strong>
+            <span>${WECHAT_NOTICE_SUB}</span>
+          </div>
+          ${showBtn ? `<button type="button" class="btn-sm" data-open-wx="1" style="background:#FFFFFF;border-color:var(--notice-border);color:var(--notice-ink);">加陳先生微信</button>` : ""}
+        </div>
+      `;
+    }
+
+    function renderStepBody() {
+      const minDateStr = getMacauTomorrowDateStr();
+      const nightActive = isNightTime(formState);
+      const q = getQuoteInfo();
+
+      if (viewState.step === 1) {
+        return `
+          <div class="wizard-card-head">
+            <div class="wizard-title-row">
+              <span class="step-badge-num">01</span>
+              <span class="wizard-title">路線、服務與時間</span>
+              <div class="info-wrap">
+                <button type="button" class="info-btn" aria-label="收費說明">i</button>
+                <div class="info-popover">
+                  群益貨車營業時間為 08:00–19:00，晚 7 點後價錢全部雙倍起計（晚上無實價）。跨區按較高區域級別計算。
+                </div>
+              </div>
+            </div>
+            <span class="badge">第 1／3 步</span>
+          </div>
+
+          ${renderWechatBanner(true)}
+
+          <div class="field">
+            <label>運輸類別</label>
+            <div class="service-icon-grid">
+              <button type="button" class="icon-option-card ${formState.serviceCategory === "moving" ? "active" : ""}" data-svc="moving">
+                <div class="icon-glyph">${ICONS.moving}</div>
+                <strong>搬家／物件</strong>
+                <small>傢俬・家電・宿舍</small>
+              </button>
+              <button type="button" class="icon-option-card ${formState.serviceCategory === "motorcycle" ? "active" : ""}" data-svc="motorcycle">
+                <div class="icon-glyph">${ICONS.motorcycle}</div>
+                <strong>電單車運送</strong>
+                <small>拋錨拖運・過戶</small>
+              </button>
+              <button type="button" class="icon-option-card ${formState.serviceCategory === "event_hourly" ? "active" : ""}" data-svc="event_hourly">
+                <div class="icon-glyph">${ICONS.event_hourly}</div>
+                <strong>活動／包鐘</strong>
+                <small>市集・展覽・商戶</small>
+              </button>
+              <button type="button" class="icon-option-card ${formState.serviceCategory === "renovation" ? "active" : ""}" data-svc="renovation">
+                <div class="icon-glyph">${ICONS.renovation}</div>
+                <strong>裝修材料</strong>
+                <small>夾板・五金・建材</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label>計費方式</label>
+              <div class="rate-grid">
+                <button type="button" class="rate-btn ${formState.rateType === "per_trip" ? "active" : ""}" data-rate="per_trip">
+                  <strong>每車起跳價</strong>
+                  <small>點對點單程</small>
+                </button>
+                <button type="button" class="rate-btn ${formState.rateType === "hourly" ? "active" : ""}" data-rate="hourly">
+                  <strong>每小時包鐘</strong>
+                  <small>多點裝卸／等貨</small>
+                </button>
+              </div>
+            </div>
+            <div class="field" style="display:${formState.rateType === "hourly" ? "flex" : "none"};">
+              <label for="fHours">包鐘時數</label>
+              <select id="fHours">
+                ${[1, 2, 3, 4, 5, 6, 8].map((h) => `<option value="${h}" ${formState.hours === h ? "selected" : ""}>${h} 小時</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="fDate">用車日期（聽日或之後）</label>
+              <input id="fDate" type="date" min="${minDateStr}" value="${formState.date}" required />
+            </div>
+            <div class="field">
+              <label for="fTime">用車時間（08:00–19:00 營業）</label>
+              <select id="fTime">
+                <optgroup label="日間營業（08:00–19:00 標準價）">
+                  ${DAY_TIMES.map((t) => `<option value="${t}" ${formState.pickupTime === t ? "selected" : ""}>${t}</option>`).join("")}
+                </optgroup>
+                <optgroup label="19:00 後夜間（全部雙倍起計・晚上無實價）">
+                  ${NIGHT_TIMES.map((t) => `<option value="${t}" ${formState.pickupTime === t ? "selected" : ""}>${t === "00:00" ? "00:00（凌晨）" : t}（雙倍起）</option>`).join("")}
+                </optgroup>
+              </select>
+            </div>
+            <div class="field full night-callout" id="step1NightCallout" style="display:${nightActive ? "block" : "none"};">
+              ${PRICE_NOTE_NIGHT}
+            </div>
+            <div class="field">
+              <label for="fPickZone">上貨區域</label>
+              <select id="fPickZone">
+                ${PRICE_TABLE.map((r) => `<option value="${r.zone}" ${formState.pickupZone === r.zone ? "selected" : ""}>${r.zone}（MOP ${r.perTrip}／時租 ${r.hourly}）</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDropZone">卸貨區域</label>
+              <select id="fDropZone">
+                ${PRICE_TABLE.map((r) => `<option value="${r.zone}" ${formState.dropoffZone === r.zone ? "selected" : ""}>${r.zone}（MOP ${r.perTrip}／時租 ${r.hourly}）</option>`).join("")}
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fPickAddr">上貨詳細地址</label>
+              <input id="fPickAddr" type="text" value="${formState.pickupAddress}" placeholder="大廈名稱／街號／地標" />
+            </div>
+            <div class="field full">
+              <label for="fDropAddr">卸貨詳細地址</label>
+              <input id="fDropAddr" type="text" value="${formState.dropoffAddress}" placeholder="大廈名稱／街號／地標" />
+            </div>
+          </div>
+
+          ${stepErrorMsg ? `<div class="alert alert-danger">${stepErrorMsg}</div>` : ""}
+
+          <div class="wizard-nav">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:600;">今日即時用車請致電 2833-3444</span>
+            <button type="button" class="btn btn-primary btn-next" id="btnStepNext">下一步：車型與現場 →</button>
+          </div>
+        `;
+      }
+
+      if (viewState.step === 2) {
+        return `
+          <div class="wizard-card-head">
+            <div class="wizard-title-row">
+              <span class="step-badge-num">02</span>
+              <span class="wizard-title">車型與澳門現場條件</span>
+              <div class="info-wrap">
+                <button type="button" class="info-btn" aria-label="限高與車型說明">i</button>
+                <div class="info-popover">
+                  群益貨車現提供「開篷平斗貨車」及「3.5噸升降尾板車」兩款車型。如有 1.9 米限高地庫，貨車將安排於大廈地面路口裝卸。
+                </div>
+              </div>
+            </div>
+            <span class="badge">第 2／3 步</span>
+          </div>
+
+          <div class="vehicle-icon-grid">
+            <button type="button" class="veh-option-card ${formState.vehicleType === "flatbed_35" ? "active" : ""}" data-veh="flatbed_35">
+              <div class="veh-glyph">${ICONS.flatbed}</div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <strong style="font-size:15px;">開篷平斗貨車</strong>
+                <span style="font-size:12.5px;color:var(--muted);">電單車、長料及一般搬運</span>
+              </div>
+            </button>
+            <button type="button" class="veh-option-card ${formState.vehicleType === "tail_35" ? "active" : ""}" data-veh="tail_35">
+              <div class="veh-glyph">${ICONS.taillift}</div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <strong style="font-size:15px;">3.5噸升降尾板車</strong>
+                <span style="font-size:12.5px;color:var(--muted);">大型梳化、家電及展架（免加費）</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="check-row">
+            <label class="check-pill">
+              <input type="checkbox" id="fHeight19" ${formState.heightLimit19 ? "checked" : ""} />
+              <span>需駛入 1.9米限高地庫</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="fTailLift" ${formState.needTailLift ? "checked" : ""} />
+              <span>必須配備升降尾板（免加費）</span>
+            </label>
+          </div>
+
+          <div id="heightConflictWarn" class="alert alert-soft" style="display:${formState.heightLimit19 ? "flex" : "none"};">
+            <span>提示：貨車無法駛入 1.9 米限高地庫，將安排於大廈地面路口裝卸。</span>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="fStairs">唐樓行樓梯層數</label>
+              <select id="fStairs">
+                <option value="0" ${formState.stairsFloors === 0 ? "selected" : ""}>0 層（地面交收或有電梯）</option>
+                <option value="1" ${formState.stairsFloors === 1 ? "selected" : ""}>1 層</option>
+                <option value="2" ${formState.stairsFloors === 2 ? "selected" : ""}>2 層</option>
+                <option value="3" ${formState.stairsFloors === 3 ? "selected" : ""}>3 層</option>
+                <option value="4" ${formState.stairsFloors === 4 ? "selected" : ""}>4 層以上</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fHelpers">需否安排幫手搬運</label>
+              <select id="fHelpers">
+                <option value="0" ${String(formState.helperCount) === "0" ? "selected" : ""}>純車點對點</option>
+                <option value="1" ${String(formState.helperCount) === "1" ? "selected" : ""}>司機幫手搬運</option>
+                <option value="other" ${formState.helperCount === "other" ? "selected" : ""}>其他</option>
+              </select>
+            </div>
+            <div class="field full" id="helperOtherWrap" style="display:${formState.helperCount === "other" ? "flex" : "none"};">
+              <label for="fHelperOtherNote">其他搬運需求（由台長另行核價）</label>
+              <input id="fHelperOtherNote" type="text" value="${formState.helperOtherNote || ""}" placeholder="請簡述所需人手或物件尺寸" />
+            </div>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" id="btnStepPrev">← 上一步</button>
+            <button type="button" class="btn btn-primary btn-next" id="btnStepNext">下一步：聯絡與留車 →</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="wizard-card-head">
+          <div class="wizard-title-row">
+            <span class="step-badge-num">03</span>
+            <span class="wizard-title">貨物聯絡與留車確認</span>
+            <div class="info-wrap">
+              <button type="button" class="info-btn" aria-label="相片與收據說明">i</button>
+              <div class="info-popover">
+                附貨物相片有助台長安排合適車斗與固定帶；如公司需要正式收據，請填寫抬頭。
+              </div>
+            </div>
+          </div>
+          <span class="badge">第 3／3 步</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="fCargoText">貨物簡述</label>
+            <input id="fCargoText" type="text" value="${formState.cargoSummary}" placeholder="例如：雙人梳化、紙箱 6 個／150cc 電單車" />
+          </div>
+          <div class="field full">
+            <label for="fCargoPhoto">貨物相片（選填）</label>
+            <div class="photo-box">
+              <input id="fCargoPhoto" type="file" accept="image/*" style="min-height:auto;border:none;padding:0;background:transparent;" />
+              <img id="photoPreview" class="photo-preview ${formState.cargoPhoto ? "visible" : ""}" src="${formState.cargoPhoto || ""}" alt="貨物預覽" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fName">聯絡人稱呼</label>
+            <input id="fName" type="text" value="${formState.customerName}" placeholder="例如：陳小姐／周先生" />
+          </div>
+          <div class="field">
+            <label for="fPhone">聯絡電話／WeChat</label>
+            <input id="fPhone" type="tel" value="${formState.customerPhone}" placeholder="例如：62270378" />
+          </div>
+          <div class="field">
+            <label for="fCompany">公司抬頭（選填）</label>
+            <input id="fCompany" type="text" value="${formState.companyTitle}" placeholder="個人用車可留空" />
+          </div>
+          <div class="field">
+            <label for="fNotes">備註（選填）</label>
+            <input id="fNotes" type="text" value="${formState.notes}" placeholder="例如：閘口位置或交收時間" />
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-head">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);">
+                ${q.isNight ? "19:00 後夜間估價（雙倍起・晚上無實價）" : "即時計算參考價（日間 08:00–19:00）"}
+              </div>
+              <div class="summary-price tabular" id="step3SummaryPrice">${q.text}</div>
+            </div>
+            <span class="deposit-pill tabular">留車押金｜MOP 50（現場轉帳予司機）</span>
+          </div>
+          <div class="summary-meta-grid">
+            <div class="summary-meta-item"><span>服務</span><strong>${getServiceLabel(formState.serviceCategory)}</strong></div>
+            <div class="summary-meta-item"><span>車型</span><strong>${getVehicleLabel(formState.vehicleType)}</strong></div>
+            <div class="summary-meta-item"><span>路線</span><strong>${formState.pickupZone} → ${formState.dropoffZone}</strong></div>
+            <div class="summary-meta-item"><span>時間</span><strong class="tabular">${formState.date} ${formState.pickupTime}</strong></div>
+          </div>
+        </div>
+
+        <div class="${q.isNight ? "night-callout" : "price-note-strip"}" id="step3PriceNote">${q.note}</div>
+        ${renderWechatBanner(true)}
+        ${stepErrorMsg ? `<div class="alert alert-danger">${stepErrorMsg}</div>` : ""}
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-ghost" id="btnStepPrev">← 上一步</button>
+          <button type="button" class="btn btn-primary btn-next" id="btnOpenDeposit">下一步：轉帳留車押金</button>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("pageRoot");
+      if (viewState.loadError) {
+        root.innerHTML = `<div class="page-shell"><div class="state-panel"><h2 class="wizard-title" style="margin-bottom:14px;">未能載入價目與預約資料</h2><button type="button" class="btn btn-primary" id="retryBtn">重新載入</button></div></div>`;
+        document.getElementById("retryBtn").onclick = () => loadData();
+        return;
+      }
+
+      const rateKey = viewState.priceMode;
+      const rateLabel = rateKey === "perTrip" ? "每車起跳價（日間）" : "每小時起跳價（日間）";
+      const q = getQuoteInfo();
+
+      const confirmBanner = lastSubmittedBooking
+        ? `
+        <div class="wizard-card" style="border-top-color:var(--success);max-width:760px;margin:0 auto;">
+          <div class="wizard-card-head" style="padding-bottom:10px;">
+            <div class="wizard-title-row">
+              <span class="wizard-title">預約已登記</span>
+              <span class="badge badge-success tabular">${lastSubmittedBooking.id}</span>
+            </div>
+            ${getStatusBadge(lastSubmittedBooking.status)}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;">
+            <span><strong>類別：</strong>${getServiceLabel(lastSubmittedBooking.serviceCategory)}</span>
+            <span><strong>時間：</strong>${lastSubmittedBooking.date} ${lastSubmittedBooking.pickupTime || ""}</span>
+            <span><strong>路線：</strong>${lastSubmittedBooking.pickupZone} → ${lastSubmittedBooking.dropoffZone}</span>
+          </div>
+          ${renderWechatBanner(true)}
+          <div><button type="button" class="btn btn-sm btn-ghost" id="dismissConfirmBtn">預約下一單</button></div>
+        </div>`
+        : "";
+
+      root.innerHTML = `
+        <div class="page-shell">
+          ${confirmBanner}
+
+          <!-- 1. Brand Hero -->
+          <section class="hero-grid">
+            <div class="hero-copy">
+              <span class="hero-kicker">在澳經營逾五十年 · 老字號點對點貨車</span>
+              <h1 class="hero-title">外賣有時仲會遲到，<br />群益五十年準時唔走數。</h1>
+              <div class="hero-points">
+                <span class="hero-point"><i class="hero-point-dot"></i><span class="tabular">營業 08:00–19:00</span></span>
+                <span class="hero-point"><i class="hero-point-dot"></i>升降尾板免加費</span>
+                <span class="hero-point"><i class="hero-point-dot"></i><span class="tabular">留車押金 MOP 50（現場轉帳予司機）</span></span>
+              </div>
+              <div class="hero-cta-row">
+                <a class="btn btn-primary" href="#bookingWizard">開始三步預約</a>
+                <a class="btn btn-plaque" href="tel:+85328333444">即時致電 2833-3444</a>
+              </div>
+            </div>
+            <div class="hero-art-frame">
+              <div class="hero-art-inner">
+                <img src="/assets/img/hero-macau-heritage.jpg" alt="澳門老城區與開篷平斗貨車插畫" />
+              </div>
+              <div class="hero-art-caption">
+                <span>澳門半島 · 氹仔 · 路環 · 橫琴</span>
+                <span class="tabular">EST. 1970s</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="plaque-divider">透明分區價目</div>
+
+          <!-- 2. Interactive 6-Zone Price Cards -->
+          <section class="section-block" id="priceSection">
+            <div class="section-header">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <h2 class="section-heading">澳門六區價目一覽（MOP）</h2>
+                <span class="hours-note">營業時間 08:00–19:00｜晚 7 點後價錢全部雙倍起計（晚上無實價）</span>
+              </div>
+              <div class="segmented" role="tablist" aria-label="價目切換">
+                <button type="button" class="${rateKey === "perTrip" ? "active" : ""}" data-pmode="perTrip">每車起跳</button>
+                <button type="button" class="${rateKey === "hourly" ? "active" : ""}" data-pmode="hourly">每小時包鐘</button>
+              </div>
+            </div>
+            <div class="zone-grid ${viewState.zonesExpanded ? "expanded" : ""}" id="zoneGrid">
+              ${PRICE_TABLE.map(
+                (r, idx) => `
+                <button type="button" class="zone-card ${idx >= 4 ? "extra-zone" : ""} ${formState.pickupZone === r.zone ? "selected" : ""}" data-zone-pick="${r.zone}">
+                  <div style="display:flex;flex-direction:column;gap:3px;">
+                    <span class="zone-name">${r.zone}</span>
+                    <span class="zone-unit">${rateLabel}</span>
+                  </div>
+                  <div class="zone-price">
+                    <span class="zone-amount tabular">${r[rateKey]}</span>
+                    <span class="zone-unit">MOP</span>
+                  </div>
+                </button>`
+              ).join("")}
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost zone-mobile-toggle" id="toggleZonesBtn">
+              ${viewState.zonesExpanded ? "收起其他區域" : "展開全部 6 個區域"}
+            </button>
+          </section>
+
+          <div class="plaque-divider">線上三步預約</div>
+
+          <!-- 3. Centered 3-Step Wizard -->
+          <section class="wizard-wrap" id="bookingWizard">
+            <div class="wizard-top">
+              <div class="wizard-steps">
+                <button type="button" class="w-step-btn ${viewState.step === 1 ? "active" : viewState.step > 1 ? "done" : ""}" data-goto="1">01 路線與時間</button>
+                <button type="button" class="w-step-btn ${viewState.step === 2 ? "active" : viewState.step > 2 ? "done" : ""}" data-goto="2">02 車型與現場</button>
+                <button type="button" class="w-step-btn ${viewState.step === 3 ? "active" : ""}" data-goto="3">03 聯絡與留車</button>
+              </div>
+              <div class="live-quote-pill">
+                <span>參考價</span>
+                <strong class="tabular" id="wizardLivePrice">${q.text}</strong>
+                <span id="wizardNightTag" style="display:${q.isNight ? "inline-flex" : "none"};font-size:11px;font-weight:800;color:var(--notice-ink);background:var(--notice-bg);padding:1px 6px;border-radius:999px;border:1px solid var(--notice-border);">雙倍</span>
+                <div class="info-wrap">
+                  <button type="button" class="info-btn" aria-label="計價說明">i</button>
+                  <div class="info-popover">
+                    日間 08:00–19:00 按群益六區價目表計算；19:00 後價錢全部雙倍起計，並由司機視乎現場再調整（晚上無實價）。押金 MOP 50 作留車用，現場轉帳予司機。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-card" id="wizardCard">
+              ${renderStepBody()}
+            </div>
+          </section>
+
+          <!-- 4. Refined Heritage Footer -->
+          <footer class="footer-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="logo-tile" style="width:42px;height:42px;">
+                  <img src="/assets/img/logo-quanyi.jpg" alt="群益" />
+                </div>
+                <strong style="font-family:var(--font-display);font-size:19px;">群益貨車</strong>
+                <span class="badge">營業 08:00–19:00</span>
+              </div>
+              <div class="tabular" style="font-size:15px;font-weight:800;">
+                熱線：<a href="tel:+85328333444" style="color:var(--primary);text-decoration:none;">2833-3444</a> ／ <a href="tel:+85328361111" style="color:var(--primary);text-decoration:none;">2836-1111</a>
+              </div>
+              <div class="tabular" style="font-size:13px;color:var(--muted);font-weight:600;">
+                陳先生專線／WeChat：62270378 ／ 66860656
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn-sm tabular" data-footer-copy="62270378">複製 62270378</button>
+                <button type="button" class="btn-sm tabular" data-footer-copy="66860656">複製 66860656</button>
+                <a class="btn btn-sm btn-plaque" href="${getFbUrl()}" target="_blank" rel="noopener noreferrer">Facebook Messenger 查詢</a>
+              </div>
+              <span id="copyFooterWechatMsg" style="font-size:12px;color:var(--success);font-weight:700;display:none;"></span>
+            </div>
+            <div class="footer-qr-box">
+              <img id="footerWechatQrImg" src="${bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg"}" alt="群益貨車微信二維碼" />
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <strong style="font-size:14px;">加陳先生微信確認</strong>
+                <span class="tabular" style="font-size:12.5px;color:var(--muted);font-weight:600;">62270378 ／ 66860656</span>
+                <button type="button" class="btn-sm" id="zoomFooterWechatBtn">放大掃碼</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      `;
+
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      const dismissBtn = document.getElementById("dismissConfirmBtn");
+      if (dismissBtn) dismissBtn.onclick = () => { lastSubmittedBooking = null; render(); };
+
+      document.querySelectorAll("[data-open-wx]").forEach((btn) => {
+        btn.onclick = openInquiryModal;
+      });
+
+      /* Price section switcher & zone cards */
+      document.querySelectorAll("[data-pmode]").forEach((btn) => {
+        btn.onclick = () => {
+          viewState.priceMode = btn.getAttribute("data-pmode");
+          formState.rateType = viewState.priceMode === "hourly" ? "hourly" : "per_trip";
+          render();
+        };
+      });
+      document.querySelectorAll("[data-zone-pick]").forEach((btn) => {
+        btn.onclick = () => {
+          const z = btn.getAttribute("data-zone-pick");
+          formState.pickupZone = z;
+          formState.dropoffZone = z;
+          viewState.step = 1;
+          stepErrorMsg = "";
+          render();
+          document.getElementById("bookingWizard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      });
+      const toggleZonesBtn = document.getElementById("toggleZonesBtn");
+      if (toggleZonesBtn) {
+        toggleZonesBtn.onclick = () => {
+          viewState.zonesExpanded = !viewState.zonesExpanded;
+          render();
+        };
+      }
+
+      /* Footer copy / zoom */
+      document.querySelectorAll("[data-footer-copy]").forEach((btn) => {
+        btn.onclick = async () => {
+          const num = btn.getAttribute("data-footer-copy");
+          await copyText(num);
+          const msg = document.getElementById("copyFooterWechatMsg");
+          if (msg) {
+            msg.textContent = `已複製 WeChat 號碼：${num}`;
+            msg.style.display = "inline";
+          }
+        };
+      });
+      const openZoom = () => {
+        document.getElementById("wechatZoomImg").src = bocSettings.wechatQrImage || "/assets/img/wechat-qr.jpg";
+        wechatZoomModal.classList.add("open");
+      };
+      const qrEl = document.getElementById("footerWechatQrImg");
+      if (qrEl) qrEl.onclick = openZoom;
+      const zoomBtn = document.getElementById("zoomFooterWechatBtn");
+      if (zoomBtn) zoomBtn.onclick = openZoom;
+
+      /* Wizard step pills */
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.onclick = () => {
+          stepErrorMsg = "";
+          viewState.step = Number(btn.getAttribute("data-goto"));
+          render();
+        };
+      });
+
+      /* Service, Rate, Vehicle */
+      document.querySelectorAll("[data-svc]").forEach((btn) => {
+        btn.onclick = () => {
+          formState.serviceCategory = btn.getAttribute("data-svc");
+          if (formState.serviceCategory === "event_hourly") { formState.rateType = "hourly"; formState.hours = 4; }
+          if (formState.serviceCategory === "motorcycle" || formState.serviceCategory === "renovation") {
+            formState.vehicleType = "flatbed_35"; formState.needTailLift = false; formState.heightLimit19 = false;
+          }
+          render();
+        };
+      });
+      document.querySelectorAll("[data-rate]").forEach((btn) => {
+        btn.onclick = () => { formState.rateType = btn.getAttribute("data-rate"); render(); };
+      });
+      document.querySelectorAll("[data-veh]").forEach((btn) => {
+        btn.onclick = () => {
+          formState.vehicleType = btn.getAttribute("data-veh");
+          formState.needTailLift = formState.vehicleType === "tail_35";
+          render();
+        };
+      });
+
+      const bindField = (id, key, transform) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const sync = () => {
+          formState[key] = transform ? transform(el.value) : el.value;
+          if (key === "pickupTime") {
+            formState.slot = isNightTime(formState) ? "after_19" : "day";
+          }
+          updateQuoteUI();
+        };
+        el.addEventListener("input", sync);
+        el.addEventListener("change", sync);
+      };
+      bindField("fHours", "hours", Number);
+      bindField("fDate", "date");
+      bindField("fTime", "pickupTime");
+      bindField("fPickZone", "pickupZone");
+      bindField("fDropZone", "dropoffZone");
+      bindField("fPickAddr", "pickupAddress");
+      bindField("fDropAddr", "dropoffAddress");
+      bindField("fStairs", "stairsFloors", Number);
+      bindField("fHelpers", "helperCount", (v) => (v === "other" ? "other" : Number(v)));
+      bindField("fHelperOtherNote", "helperOtherNote");
+      bindField("fCargoText", "cargoSummary");
+      bindField("fName", "customerName");
+      bindField("fPhone", "customerPhone");
+      bindField("fCompany", "companyTitle");
+      bindField("fNotes", "notes");
+
+      const fHelpers = document.getElementById("fHelpers");
+      if (fHelpers) {
+        fHelpers.addEventListener("change", () => {
+          const wrap = document.getElementById("helperOtherWrap");
+          if (wrap) wrap.style.display = fHelpers.value === "other" ? "flex" : "none";
+        });
+      }
+      const fHeight = document.getElementById("fHeight19");
+      if (fHeight) fHeight.onchange = (e) => { formState.heightLimit19 = e.target.checked; updateQuoteUI(); };
+      const fTail = document.getElementById("fTailLift");
+      if (fTail) fTail.onchange = (e) => { formState.needTailLift = e.target.checked; updateQuoteUI(); };
+
+      const fPhoto = document.getElementById("fCargoPhoto");
+      if (fPhoto) {
+        fPhoto.onchange = async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const url = await compressImageFile(file);
+            formState.cargoPhoto = url;
+            const p = document.getElementById("photoPreview");
+            p.src = url;
+            p.classList.add("visible");
+          } catch (err) {
+            alert(err.message);
+          }
+        };
+      }
+
+      /* Wizard Next / Prev / Open Transfer Modal */
+      const prevBtn = document.getElementById("btnStepPrev");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          stepErrorMsg = "";
+          viewState.step = Math.max(1, viewState.step - 1);
+          render();
+          document.getElementById("bookingWizard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      }
+      const nextBtn = document.getElementById("btnStepNext");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          stepErrorMsg = "";
+          if (viewState.step === 1) {
+            const minD = getMacauTomorrowDateStr();
+            if (!formState.date || formState.date < minD) {
+              stepErrorMsg = `僅接受預約明日（${minD}）或之後的日期，請重新選擇。`;
+              render();
+              return;
+            }
+            if (!formState.pickupAddress.trim() || !formState.dropoffAddress.trim()) {
+              stepErrorMsg = "請填寫上貨及卸貨詳細地址。";
+              render();
+              return;
+            }
+          }
+          viewState.step = Math.min(3, viewState.step + 1);
+          render();
+          document.getElementById("bookingWizard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      }
+
+      const openDepBtn = document.getElementById("btnOpenDeposit");
+      if (openDepBtn) {
+        openDepBtn.onclick = () => {
+          stepErrorMsg = "";
+          const minD = getMacauTomorrowDateStr();
+          if (!formState.date || formState.date < minD) {
+            stepErrorMsg = `僅接受預約明日（${minD}）或之後的日期，請返回第 1 步重新選擇。`;
+            render();
+            return;
+          }
+          if (!formState.cargoSummary.trim() || !formState.customerName.trim() || !formState.customerPhone.trim()) {
+            stepErrorMsg = "請填寫貨物簡述、聯絡人稱呼及聯絡電話／WeChat。";
+            render();
+            return;
+          }
+          const dep = computeDeposit(formState);
+          document.getElementById("modalDepositAmount").textContent = `MOP ${dep}`;
+          document.getElementById("transferNameText").textContent = bocSettings.bocAccountName || "陳*煒";
+          document.getElementById("transferPhoneText").textContent = bocSettings.bocPhone || "62270378";
+          document.getElementById("transferAcctText").textContent = bocSettings.bocAccountNumber || "185000375238616";
+          document.getElementById("copyTransferMsg").style.display = "none";
+          document.getElementById("fDepositRef").value = formState.depositRef || "";
+          document.getElementById("fDepositAck").checked = false;
+          document.getElementById("depModalError").style.display = "none";
+          depositModal.classList.add("open");
+        };
+      }
+
+      updateQuoteUI();
+    }
+
+    document.getElementById("fDepositProof").onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const url = await compressImageFile(file);
+        formState.depositProof = url;
+        const p = document.getElementById("depProofPreview");
+        p.src = url;
+        p.classList.add("visible");
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    document.getElementById("confirmDepositSubmitBtn").onclick = async () => {
+      const errEl = document.getElementById("depModalError");
+      errEl.style.display = "none";
+      const minD = getMacauTomorrowDateStr();
+      if (!formState.date || formState.date < minD) {
+        errEl.textContent = `僅接受預約明日（${minD}）或之後的日期，請返回重揀。`;
+        errEl.style.display = "flex";
+        return;
+      }
+      if (!formState.depositProof) {
+        errEl.textContent = "請先上傳轉帳成功截圖。";
+        errEl.style.display = "flex";
+        return;
+      }
+      if (!document.getElementById("fDepositAck").checked) {
+        errEl.textContent = "請先勾選確認已完成轉帳並知悉相關安排。";
+        errEl.style.display = "flex";
+        return;
+      }
+      formState.depositRef = document.getElementById("fDepositRef").value.trim();
+      const btn = document.getElementById("confirmDepositSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "提交預約中...";
+      try {
+        const res = await apiCreateBooking({
+          ...formState,
+          depositMethod: "直接轉帳截圖"
+        });
+        lastSubmittedBooking = res.booking;
+        closeModal(depositModal);
+        viewState.step = 1;
+        formState.pickupAddress = "";
+        formState.dropoffAddress = "";
+        formState.cargoSummary = "";
+        formState.cargoPhoto = "";
+        formState.depositProof = "";
+        document.getElementById("depProofPreview").classList.remove("visible");
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = "flex";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "確認提交預約";
+      }
+    };
+
+    async function loadData() {
+      try {
+        const data = await apiPublicBootstrap();
+        if (data.settings) bocSettings = { ...bocSettings, ...data.settings };
+        viewState.loadError = false;
+        render();
+      } catch {
+        viewState.loadError = true;
+        render();
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

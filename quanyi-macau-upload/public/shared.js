@@ -147,6 +147,15 @@ export function computeDeposit(form) {
   return 50;
 }
 
+export function isNightTime(form) {
+  const t = String(form.pickupTime || "").trim();
+  if (/^\d{2}:\d{2}/.test(t)) {
+    const h = Number(t.slice(0, 2));
+    return h >= 19 || h < 8;
+  }
+  return form.slot === "after_19" || form.slot === "latenight";
+}
+
 export function estimatePrice(form) {
   const zoneRow = getHigherZoneRow(form.pickupZone, form.dropoffZone);
   const hours = Math.max(1, Math.min(8, Number(form.hours || 1)));
@@ -156,10 +165,13 @@ export function estimatePrice(form) {
   if (form.helperCount === "1" || form.helperCount === 1) {
     base += 140;
   }
-  if (form.slot === "latenight") base += 150;
+  if (isNightTime(form)) {
+    const nightBase = Math.round(base * 2);
+    return { min: nightBase, max: null, isNight: true, baseZone: zoneRow.zone, hasCustomHelper };
+  }
   const min = Math.round(base);
   const max = Math.round((base + 40) / 10) * 10;
-  return { min, max, baseZone: zoneRow.zone, hasCustomHelper };
+  return { min, max, isNight: false, baseZone: zoneRow.zone, hasCustomHelper };
 }
 
 export async function apiPublicBootstrap() {
